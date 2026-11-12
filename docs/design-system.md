@@ -154,3 +154,5 @@ Status: **approved (2026-11-12) with Santiago's change: input focus = 2 px ink b
 | Nav | Surface Light / Dark × Menu Closed / Open | 56 px bar; menu items heading-1; "Book a consultation" in accent on ink (6.1:1) |
 | Sticky CTA | — | Instance of Primary Button, 16 px insets |
 | Footer | — | Heading + dark CTA + 3 links + disclaimer + photo credits |
+| Logo | Color Ink / Paper | Traced SVG of the OPUS logotype (`assets-src/brand/opus-logo.svg`), fills bound to color variables; Nav 34 px, Footer 56 px |
+| Accordion | State Closed / Open | 56 px header (heading-3 + "+"/"−"), 2 px ink rules, Spec row instances inside; closed by default on mobile |

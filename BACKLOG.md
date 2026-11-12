@@ -8,13 +8,12 @@
 
 ## ▶ Now
 - **Fase activa:** F3 — Hi-fi MOBILE
-- **Siguiente paso exacto:** aprobación de F3-02 (Projects hi-fi) → F3-03 Project detail (B2 + B-LIGHT)
+- **Siguiente paso exacto:** aprobación de F3-03 (Detail B2 + B-LIGHT; decidir galería a color vs mono) → F3-04 Studio
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
 - **Pendiente de Santiago:** —
 - **Bloqueos:** —
 
 ## 📥 Inbox (ideas o trabajo nuevo sin clasificar)
-- Logo OPUS en SVG (vectorizar el webp o pedir el original) antes de F6.
 - Hero WebP con alfa del recorte (≤ 150 KB @ 1200 px) en F6.
 
 ---
@@ -51,8 +50,8 @@
 
 ## F3 — Hi-fi MOBILE
 - [x] **F3-01** Home ✅
-- [~] **F3-02** Projects ✅
-- [ ] **F3-03** Project detail ✅
+- [x] **F3-02** Projects ✅
+- [~] **F3-03** Project detail ✅
 - [ ] **F3-04** Studio / About ✅
 - [ ] **F3-05** Booking (todos los estados) ✅
 - [ ] **F3-06** Admin ✅
@@ -138,3 +137,4 @@
 - 2026-11-12 · F2-06: 80 variantes de componentes aprobadas (foco de inputs 2 px); F2 cerrado · Siguiente: F3-01
 - 2026-11-12 · F3-01: Home hi-fi armado (instancias + fotos reales); hero D2 aprobado (banda tras el edificio, recorte auto-segmentado) · Siguiente: aprobación completa de F3-01 → F3-02
 - 2026-11-12 · F3-01 aprobado; logo OPUS en Nav/Footer; F3-02 Projects hi-fi (All + filtro Housing) con categorías reales de OPUS · Siguiente: aprobación F3-02
+- 2026-11-12 · F3-02 aprobado; logo vectorizado (SVG trazado, componente Logo); F3-03 Detail B2 (Plaza de la Libertad) + B-LIGHT (Distrito Vera) con textos reales de OPUS; componente Accordion · Siguiente: aprobación F3-03

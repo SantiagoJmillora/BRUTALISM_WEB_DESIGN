@@ -16,3 +16,6 @@
 | `assets-src/opus-projects/02-tatam/01.jpg` | Home · featured card Hospital Tatamá (F3-01) | opusestudio.com/arqtatam | Unknown `[VERIFY]` (render) | |
 | OPUS REF #3, #6, #8, #10, #11, #15 | Home · featured cards + Architecture chapter (F3-01) | see rows above (Santiago's selection) | see rows above | |
 | `Referencias/Logotipo OPUS.webp` (592×591, white on transparent; trimmed 450×289) | Nav (all variants, 34 px) + Footer (56 px) components | Provided by Santiago (OPUS logo) `[VERIFY origin]` | © OPUS | Raster only → request/trace an SVG before F6 (sharp at any size); used under the concept disclaimer |
+| `assets-src/opus-projects/01-plaza-de-la-libertad/01,04,05,07,08,09,10,13.jpg` | Detail B2 hero + gallery (F3-03) | opusestudio.com/arqplaza-de-la-libertad | Llano (2024) / Sergio Gómez (2010) | |
+| `assets-src/opus-projects/03-distrito-vera/01,02,03,05,06.jpg` | Detail B-LIGHT hero + gallery (F3-03) | opusestudio.com/distrito-vera | OPUS (renders) `[VERIFY]` | |
+| `assets-src/brand/opus-logo.svg` | Logo component (Nav, Footer) | Traced from `Referencias/Logotipo OPUS.webp` (potrace, 4× upscale) | © OPUS | Single path, `fill: currentColor`, 43 KB |

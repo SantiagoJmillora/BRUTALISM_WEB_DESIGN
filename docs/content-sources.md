@@ -73,3 +73,17 @@ Source: opusestudio.com/vivienda, /education, /espacio-publico, /institucional-y
 | Institutional & commercial | 6 | BIO26, NOVA–CELSIA, C.C. Oviedo, Plaza de la Libertad, Hospital Tatamá, Distrito Vera |
 | Tourism & rural | 1 | Albarrada de Mompox |
 | (Discipline) Landscape — /paisaje | 10 | Oviedo, Plaza de la Libertad, CHB, Mompox, La Carlota, Parque del Indio, Parque Tolima, Bio 2030, Santa Bárbara, Corredor Verde Cali |
+
+## Project texts used in hi-fi (F3-03) — English translations of OPUS's own text
+
+### Plaza de la Libertad (Centro Cívico de Antioquia) — source: http://opusestudio.com/arqplaza-de-la-libertad (checked 2026-11-12)
+- Quote (translated): "An architecture with a tropical identity, where environmental and climatic conditions are the starting point."
+- Intro (translated, condensed): reflection on Antioquia's geographic, biological and cultural diversity; traditional Medellín elements (courtyards, terraces, bridges, balconies) in a contemporary office typology; vegetation actively brought into urban space.
+- Client / promoter: Instituto de Desarrollo de Antioquia (IDEA), Gobernación de Antioquia.
+- Recognition: 2014 selected, XXIV Bienal Colombiana de Arquitectura · 2010 nominated "Obra del Año" ArchDaily · 2006 1st prize, international public competition.
+- Photos: Llano (2024), Sergio Gómez (2010). Completion year `[VERIFY]`.
+
+### Distrito Vera — source: http://opusestudio.com/distrito-vera (checked 2026-11-12)
+- Intro (translated, condensed): mixed-use project that re-signifies the street as public space and meeting place; permeable, walkable ground floors mixing housing, retail and a hotel.
+- Promoters: Fondo Inmobiliario Colombia (FIC), Constructora Colpatria, Ménsula Ingenieros. Designed in association with AE+V Arquitectos.
+- Type: housing & habitat, retail. Status and year `[VERIFY]` (images are renders).
