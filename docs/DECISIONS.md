@@ -9,6 +9,9 @@
 > Contexto: ... | Opciones: A, B, C | Elegida: B | Por qué: ... | Tensión: sí/no
 > ```
 
+## 2026-12-14 — Booking hi-fi approved (F3-05)
+Contexto: hi-fi del flujo A (proyecto → horario → datos → confirmado) + slot tomado, validación y sin horarios. | Elegida: modo foco (sin nav/footer, solo logo + Close), barra fija Back/Continue, progreso en 3 segmentos, aviso de concepto siempre visible, estados no dependientes del color (horario tomado tachado, errores con ícono + texto, foco en el resumen de errores). | Por qué: mínima distracción y fricción en el paso que convierte. | Tensión: no
+
 ## 2026-12-14 — Studio hi-fi approved (F3-04)
 Contexto: hi-fi de Studio sobre el low-fi C2. | Elegida: manifiesto con "2006" en display-xl arriba y el manifiesto anclado abajo (Santiago aprobó explícitamente el vacío entre ambos), latest recognition, timeline verificado con fotos a color, personas y clientes como texto (sin retratos ni logos), CTA final = footer con título "Your project could be next." (se quitó el bloque CTA duplicado). | Por qué: prueba verificable para instituciones con mínimo texto; evitar riesgo de marcas en una web no oficial. | Tensión: no
 

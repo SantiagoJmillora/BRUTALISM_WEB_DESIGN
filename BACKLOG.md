@@ -8,7 +8,7 @@
 
 ## ▶ Now
 - **Fase activa:** F3 — Hi-fi MOBILE
-- **Siguiente paso exacto:** aprobación de F3-05 Booking hi-fi (sección "F3 · Booking — Hi-fi mobile (F3-05)" en 02 Mobile, bajo el low-fi de Booking) → F3-06 Admin
+- **Siguiente paso exacto:** aprobación de F3-06 Admin hi-fi (sección "F3 · Admin — Hi-fi mobile (F3-06)" en 02 Mobile, bajo el low-fi de Admin) → F3-07 revisión cruzada UX + CRO + a11y
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
 - **Pendiente de Santiago:** —
 - **Bloqueos:** —
@@ -53,8 +53,8 @@
 - [x] **F3-02** Projects ✅
 - [x] **F3-03** Project detail ✅
 - [x] **F3-04** Studio / About ✅
-- [~] **F3-05** Booking (todos los estados) ✅
-- [ ] **F3-06** Admin ✅
+- [x] **F3-05** Booking (todos los estados) ✅
+- [~] **F3-06** Admin ✅
 - [ ] **F3-07** Revisión cruzada UX + CRO + accesibilidad (contraste, targets, foco), con tensiones según el protocolo de §5.3. ✅
 
 ## F4 — Prototipo MOBILE
@@ -140,3 +140,4 @@
 - 2026-11-12 · F3-02 aprobado; logo vectorizado (SVG trazado, componente Logo); F3-03 Detail B2 (Plaza de la Libertad) + B-LIGHT (Distrito Vera) con textos reales de OPUS; componente Accordion · Siguiente: aprobación F3-03
 - 2026-12-14 · F3-03 aprobado (galería a color); F3-04 Studio hi-fi armado (manifiesto + 2006, latest recognition, timeline verificado con fotos a color, people/clients como texto, CTA final en el footer); secciones Booking/Admin low-fi desplazadas abajo · Siguiente: aprobación F3-04
 - 2026-12-14 · F3-04 aprobado; F3-05 Booking hi-fi: 3 pasos + confirmado + slot tomado + validación + sin horarios, solo con componentes (Chip, Slot, Input, Alert, Concept notice), barra fija Back/Continue · Siguiente: aprobación F3-05
+- 2026-12-14 · F3-05 aprobado; F3-06 Admin hi-fi: login, dashboard (needs action + upcoming), detalle, confirmación de cancelación, disponibilidad, alta masiva de slots, dashboard vacío; tags de estado con texto · Siguiente: aprobación F3-06
