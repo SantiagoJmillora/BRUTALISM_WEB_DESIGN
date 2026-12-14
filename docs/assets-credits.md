@@ -19,3 +19,4 @@
 | `assets-src/opus-projects/01-plaza-de-la-libertad/01,04,05,07,08,09,10,13.jpg` | Detail B2 hero + gallery (F3-03) | opusestudio.com/arqplaza-de-la-libertad | Llano (2024) / Sergio Gómez (2010) | |
 | `assets-src/opus-projects/03-distrito-vera/01,02,03,05,06.jpg` | Detail B-LIGHT hero + gallery (F3-03) | opusestudio.com/distrito-vera | OPUS (renders) `[VERIFY]` | |
 | `assets-src/brand/opus-logo.svg` | Logo component (Nav, Footer) | Traced from `Referencias/Logotipo OPUS.webp` (potrace, 4× upscale) | © OPUS | Single path, `fill: currentColor`, 43 KB |
+| `assets-src/opus-projects/14-mompox/01.jpg`, `05-cefe-las-cometas/01.jpg` | Studio timeline photos 2018 + 2024 (F3-04) | opusestudio.com/mompox-1, opusestudio.com/arqcefe-las-cometas | Unknown `[VERIFY]` | |

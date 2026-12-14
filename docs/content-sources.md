@@ -11,6 +11,7 @@
 | Disciplines: Architecture, Landscape & urban design, other design | http://opusestudio.com/ (nav), http://opusestudio.com/arquitectura | 2026-11-12 |
 | Project categories: housing, culture & education, public space & recreation, institutional & commercial, tourism & rural | http://opusestudio.com/ (nav) | 2026-11-12 |
 | Team of ~17 named members + ~100 past collaborators | http://opusestudio.com/equipo1 | 2026-11-12 |
+| Team names used on Studio (17, no roles on the page): Carlos Betancur, Manuel Jaén, Carlos D. Montoya V. (partners) + Pamela Jaramillo, Sofía Castro, Paula Tobón, Carlos Cano, Mariana Vega, Carolina Zapata, Alejandra Holguín, Yeniffer Silva, Doris Herrera, Camilo Cardona, Leonardo Correa, Santiago López, Isabela Arbelaez, Lily Orozco · 118 past collaborators listed ("entre otros") | http://opusestudio.com/equipo1 | 2026-12-14 |
 | Clients: public (Ministerio de Cultura, Gobernación de Antioquia, FINDETER, AECID, AFD…), private (Fundación Santo Domingo, COMFAMA, UPB, UdeM, Uninorte…), real estate (Conconcreto, Colpatria…) | http://opusestudio.com/clientes | 2026-11-12 |
 | Tagline: "Apasionados por el diseño y su capacidad de transformar mundos" | http://opusestudio.com/ | 2026-11-12 |
 

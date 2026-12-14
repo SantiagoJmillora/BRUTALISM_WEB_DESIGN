@@ -9,6 +9,9 @@
 > Contexto: ... | Opciones: A, B, C | Elegida: B | Por qué: ... | Tensión: sí/no
 > ```
 
+## 2026-12-14 — Project detail hi-fi approved (F3-03) · gallery in color
+Contexto: cierre de F3-03 (B2 + B-LIGHT). | Opciones: A) galería a color, B) galería mono como el resto | Elegida: A | Por qué: el verde y el contexto son el argumento de paisaje de OPUS; el mono queda solo donde hay texto sobre la foto (hero, cards) por contraste. Misma regla aplica a las fotos del timeline de Studio. | Tensión: no
+
 ## 2026-11-12 — Home hi-fi approved (F3-01) · OPUS logo in Nav and Footer components
 Contexto: cierre del hi-fi del Home; Santiago aporta el logotipo de OPUS. | Elegida: Home hi-fi aprobado (hero D2 + franja de premios + 8 destacados + disciplinas + Studio + footer). Logo (raster, tintado papel/tinta) dentro del componente Nav (4 variantes, 34 px) y del Footer (56 px) → se propaga a todas las vistas. | Pendiente: SVG del logo para F6; decidir si el "OPUS" tipográfico gigante del hero convive con el logo. | Tensión: no
 
