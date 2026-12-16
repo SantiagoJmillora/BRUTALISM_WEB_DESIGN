@@ -145,3 +145,20 @@ Screens drawn for A: login · dashboard · detail · cancel confirmation · avai
 Scope note: "repeat 4 weeks" is a small addition to CLAUDE.md §8.3 (no recurring-rules engine) — **approved by Santiago 2026-11-12.**
 
 Recommendation: **A**.
+
+## F5-01 · Desktop low-fi (1440 × 900)
+
+Status: **proposed 2026-12-16, awaiting approval.** Figma: `03 Desktop` › "F5 · Desktop — Low-fi (F5-01)". 3 adaptation strategies, each drawn for the 5 key views (Home, Projects, Detail, Studio, Booking). Grid A desktop: 12 cols · margin 48 · gutter 24. On desktop the nav CTA ("Book a consultation") replaces the mobile sticky CTA.
+
+| | A — Monolith wide | B — Split index ★ | C — Swiss grid |
+|---|---|---|---|
+| Idea | The mobile story scaled up: full-bleed hero, one project per screen, centered reading column | Sticky typographic column on the left (index, specs, booking rail), photos scroll on the right | Visible 12-col grid, dense poster layouts, mosaics and tables |
+| Home | Full-bleed hero + proof strip + one project per screen | Split hero (type left, photo 7/12 right, "OPUS" crosses both); sticky project index + photos | Hero 4/8, 4 proof boxes, asymmetric mosaic |
+| Projects | Huge cards, one per row | Sticky filters + archive list left, 2-col featured grid right | 3-col grid + full-width archive table |
+| Detail | Hero, facts strip, centered text, full-bleed gallery | Sticky name + spec rows + CTA left; hero, quote, gallery right (no accordion on desktop) | Hero 8 + spec sheet 4, full-width quote, masonry |
+| Studio | Full-screen manifesto, centered spine, alternating milestones | Ink half with manifesto, then a sticky year counter; timeline right | Poster manifesto, horizontal timeline, 3-column lists |
+| Booking | Mobile flow centered in 6/12, inline buttons | Ink rail (steps, running summary, concept notice) + one question right | 3 steps as 3 columns on one page |
+| UX | + Same narrative everywhere. − Wastes width, long scroll | + Context always visible, type stays protagonist. − Two scroll regions; sticky columns must fit 900 px | + Most scannable, honest grid. − Smaller photos; grid competes with photos |
+| Conversion | − CTA and proof drift apart (only the nav CTA stays) | + CTA/proof next to photos; booking summary always visible | − One-page booking drops the step-by-step commitment and per-step metrics (F1-02) |
+
+Recommendation: **B** — it is the desktop version of the mobile decisions (proof next to the CTA, summary before submit) and it gives the typography a fixed stage while the photos move. Admin desktop (static demo) is adapted in F5-03 as list + detail side by side; no options needed (not a key view).

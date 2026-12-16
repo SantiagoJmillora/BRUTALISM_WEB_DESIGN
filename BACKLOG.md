@@ -7,16 +7,15 @@
 ---
 
 ## ▶ Now
-- **Fase activa:** F3 — Hi-fi MOBILE
-- **Siguiente paso exacto:** Santiago aprueba F3-07 (docs/review-f3-07.md), F4-01 (prototipo en Figma) y F4-02 (docs/motion-specs.md) y decide T1 (copy de confirmación sin backend) y T2 (admin demo) → F5-01 low-fi desktop
+- **Fase activa:** F5 — DESKTOP
+- **Siguiente paso exacto:** aprobación de F5-01 (low-fi desktop, `03 Desktop` › "F5 · Desktop — Low-fi (F5-01)"; recomendación B) → F5-02 ajustar grid, escala tipográfica y tokens desktop
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
-- **Pendiente de Santiago:** aprobar F3-07/F4-01/F4-02 · decidir T1 y T2 · ¿actualizar CLAUDE.md (§1, §8, §11) para reflejar que no hay backend?
+- **Pendiente de Santiago:** aprobar F5-01 (elegir A, B o C)
 - **Bloqueos:** —
 
 ## 📥 Inbox (ideas o trabajo nuevo sin clasificar)
 - Hero WebP con alfa del recorte (≤ 150 KB @ 1200 px) en F6.
-- Mapear categorías de OPUS → chips del booking para el prefill ?type= (tabla en docs/review-f3-07.md §4).
-- Admin sin backend: según T2, demo estático en /admin con datos simulados (posible F6-12).
+- Mapear categorías de OPUS → chips del booking para el prefill `?type=` (tabla en `docs/review-f3-07.md` §4).
 
 ---
 
@@ -64,7 +63,7 @@
 - [x] **F4-02** Specs de motion por sección (trigger, propiedad, duración, easing y versión reduced-motion). ✅
 
 ## F5 — DESKTOP (low-fi → hi-fi → prototipo)
-- [ ] **F5-01** Low-fi desktop de las vistas clave: opciones de adaptación (no un simple estirado del mobile). ✅
+- [~] **F5-01** Low-fi desktop de las vistas clave: opciones de adaptación (no un simple estirado del mobile). ✅
 - [ ] **F5-02** Ajustar grid, escala tipográfica y tokens para desktop.
 - [ ] **F5-03** Hi-fi desktop de todas las vistas. ✅
 - [ ] **F5-04** Prototipo desktop y specs de motion (parallax más rico que en mobile). ✅
@@ -79,9 +78,10 @@
 - [ ] **F6-06** Home.
 - [ ] **F6-07** Projects + Project detail. Los datos de proyectos se definen como contenido tipado en `src/content/` (sin CMS en el MVP).
 - [ ] **F6-08** Studio / About.
-- [ ] **F6-09** UI del booking con datos simulados (validación Zod en el cliente y todos los estados).
+- [ ] **F6-09** UI del booking con datos simulados (validación Zod en el cliente y todos los estados); confirmación con la línea "Demo: nothing was sent…" (T1) y .ics generado en el cliente.
 - [ ] **F6-10** Responsive desktop completo según F5.
 - [ ] **F6-11** Revisión de rendimiento parcial (imágenes, LCP del hero, CLS de las fuentes).
+- [ ] **F6-12** Admin demo estático en `/admin` (sin login, datos simulados en memoria, banner "Demo admin — data resets on reload.") según F3-06 y T2.
 
 ## F7 — Backend (panel de admin de citas) — ❌ DESCARTADO (2026-12-16)
 > Santiago: el objetivo es mostrar diseño y front; basta con desplegar en Vercel un front navegable. El booking funciona con datos simulados (F6-09). Ver DECISIONS.
@@ -145,3 +145,4 @@
 - 2026-12-14 · F3-04 aprobado; F3-05 Booking hi-fi: 3 pasos + confirmado + slot tomado + validación + sin horarios, solo con componentes (Chip, Slot, Input, Alert, Concept notice), barra fija Back/Continue · Siguiente: aprobación F3-05
 - 2026-12-14 · F3-05 aprobado; F3-06 Admin hi-fi: login, dashboard (needs action + upcoming), detalle, confirmación de cancelación, disponibilidad, alta masiva de slots, dashboard vacío; tags de estado con texto · Siguiente: aprobación F3-06
 - 2026-12-16 · push de 4 commits; F3-06 cerrado; F3-07 revisión (contraste OK salvo estados inactivos exentos, links con hit area de 44 px en código, tensiones T1/T2); F4-01 prototipo conectado y probado (iPhone 14); F4-02 specs de motion; F7 descartado por Santiago · Siguiente: aprobaciones + decisiones T1/T2 → F5-01
+- 2026-12-16 · F3-07, F4-01 y F4-02 aprobados; T1 (confirmación honesta) y T2 (admin demo estático) decididas; CLAUDE.md sin backend; F5-01 low-fi desktop: 3 estrategias × 5 vistas · Siguiente: aprobación F5-01

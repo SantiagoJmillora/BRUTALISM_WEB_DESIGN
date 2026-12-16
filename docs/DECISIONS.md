@@ -9,6 +9,9 @@
 > Contexto: ... | Opciones: A, B, C | Elegida: B | Por qué: ... | Tensión: sí/no
 > ```
 
+## 2026-12-16 — T1 y T2 resueltas · CLAUDE.md actualizado · F3-07 a F4-02 aprobados
+Contexto: consecuencias de no tener backend. | T1 elegida: C — la confirmación mantiene "Request received." y agrega la línea fija "Demo: nothing was sent. In the real product, this is what happens next:"; el .ics se genera en el cliente. | T2 elegida: A — `/admin` como demo estática sin login, datos en memoria y banner "Demo admin — data resets on reload." | CLAUDE.md §1, §8.1, §8.3, §8.5 y §11 actualizados (sin Neon, Drizzle, Better Auth ni Resend). | Santiago aprobó F3-07, F4-01 y F4-02 (el prototipo sin animaciones va por buen camino). | Tensión: sí (T1, resuelta con honestidad)
+
 ## 2026-12-16 — Backend descartado (F7) · solo front navegable en Vercel
 Contexto: Santiago quiere que el proyecto muestre su capacidad de diseñar y construir webs; el back no aporta a ese objetivo. | Opciones: A) back completo (Neon + Drizzle + Better Auth + Resend), B) solo front con booking simulado | Elegida: B | Por qué: foco en diseño, motion y front; menos costo y mantenimiento. Consecuencias: se quitan del stack Neon, Drizzle, Better Auth y Resend; el booking usa datos simulados (F6-09); la confirmación y el admin necesitan decisión (T1/T2 en docs/review-f3-07.md). | Tensión: sí (T1: copy honesto en la confirmación)
 

@@ -27,7 +27,7 @@
   2. Probar el modelo **Fable** en un proyecto real de punta a punta.
   3. Opcional y no urgente: si surge la oportunidad, ofrecérselo a OPUS.
 - **Conversión principal:** `Book a consultation`: el usuario agenda una cita para hablar de un proyecto arquitectónico, paisajístico o de diseño.
-- **Alcance técnico:** front con animaciones (parallax, transiciones con scroll) + back con **panel de admin de citas**, desplegado en **Vercel**.
+- **Alcance técnico:** **solo front**, navegable y con animaciones (parallax, transiciones con scroll), desplegado en **Vercel**. **Sin backend** (decisión de Santiago, 2026-12-16): el booking funciona con datos simulados y el admin es una demo estática con datos en memoria (ver §8.3).
 - **Repo:** https://github.com/SantiagoJmillora/BRUTALISM_WEB_DESIGN (público).
 - **Carpeta local del código:** `C:\dev\Proyecto brutalista` (fuera de OneDrive a propósito).
 - **Dedicación:** indefinida; sesiones cuando Santiago pueda. Cada sesión debe dejar el proyecto en un estado retomable.
@@ -165,17 +165,13 @@ Un **token** es un valor del sistema con nombre (color, tamaño, espacio, radio,
 ### 8.1 Decisión (y por qué)
 | Capa | Elección | Motivo |
 |---|---|---|
-| Framework | **Next.js (App Router) + TypeScript (strict)** | Front, API, auth y admin en un solo repo; nativo en Vercel; muy valorado en portafolios |
+| Framework | **Next.js (App Router) + TypeScript (strict)** | Rutas, imágenes y fuentes optimizadas; nativo en Vercel; muy valorado en portafolios |
 | Estilos | **Tailwind CSS v4** + `tokens.css` | `@theme` sobre variables CSS = tokens sincronizados con Figma |
 | Animación | **GSAP + ScrollTrigger** | Estándar para parallax y animaciones atadas al scroll |
 | Smooth scroll | **Lenis** | Se integra con ScrollTrigger; desactivable con reduced-motion |
-| Base de datos | **Postgres en Neon** (vía Vercel Marketplace) | Serverless, plan gratuito, integración directa |
-| ORM | **Drizzle ORM** + drizzle-kit | Tipado fuerte, migraciones en SQL legible |
-| Auth (admin) | **Better Auth** (email + contraseña, un solo admin) | Simple, moderno, sin vendor lock-in |
-| Email | **Resend** (+ React Email) | Confirmaciones de cita y aviso al admin |
-| Validación | **Zod** | Mismo esquema en cliente y servidor |
-| Fechas | **date-fns** + `@date-fns/tz` | Guardar en UTC, mostrar en `America/Bogota` |
-| Tests | **Vitest** (unit) + **Playwright** (e2e) | Lógica de booking y flujos críticos |
+| Validación | **Zod** | Validación del formulario de booking en el cliente |
+| Fechas | **date-fns** + `@date-fns/tz` | Horarios simulados mostrados en `America/Bogota` |
+| Tests | **Vitest** (unit) + **Playwright** (e2e) | Lógica de booking simulado y flujos críticos |
 | Calidad | ESLint + Prettier + `tsc --noEmit` | Antes de cada commit |
 | Paquetes | **pnpm** (vía corepack) | Rápido, lockfile estricto |
 | Deploy | **Vercel** (preview por rama, producción desde `main`) | — |
@@ -188,16 +184,13 @@ Si Fable encuentra una razón técnica fuerte para cambiar algo de esta tabla, l
 - Los componentes animados se limpian al desmontar (`gsap.context()` + `revert()`).
 - `prefers-reduced-motion: reduce` → sin parallax ni Lenis; transiciones instantáneas o fades cortos.
 
-### 8.3 Back: MVP del panel de admin
-- **Un solo admin** (Santiago) con login. Sin registro público.
-- El admin define la **disponibilidad** (horarios); el usuario reserva **un** horario libre.
-- Al reservar: email de confirmación al usuario y aviso al admin.
-- En el panel, el admin ve, **confirma** o **cancela** las citas (estados: `pending` → `confirmed` | `cancelled`).
-- Evitar dobles reservas con una restricción única en la base de datos sobre el horario, no solo con validación en el cliente.
-- Anti-spam: honeypot + rate limiting en la acción de reserva.
-- Todas las mutaciones pasan por Server Actions o Route Handlers con validación Zod y verificación de sesión en el servidor.
-- Futuro (no MVP): sincronizar con Google Calendar.
-- Nota: Resend sin dominio verificado solo envía al email de la cuenta, lo cual sirve para la demo.
+### 8.3 Booking y admin simulados (sin backend)
+- **Nada sale del navegador:** no hay base de datos, auth, emails ni API. Ninguna reserva se envía a nadie.
+- **Booking:** horarios simulados generados en el cliente (próximos 14 días, `America/Bogota`), validación Zod en el cliente y **todos** los estados diseñados (slot tomado, validación, sin horarios), que se pueden forzar para la demo.
+- **Confirmación honesta (T1, 2026-12-16):** se mantiene "Request received." y su jerarquía, con una línea fija: *"Demo: nothing was sent. In the real product, this is what happens next:"* sobre los 3 pasos. El `.ics` se genera en el cliente.
+- **Admin = demo estática (T2, 2026-12-16):** `/admin` sin login, con datos simulados en memoria; confirmar, cancelar y crear horarios cambian solo el estado local. Banner visible: *"Demo admin — data resets on reload."* La pantalla de login queda solo en Figma.
+- Estados de cita en la demo: `pending` → `confirmed` | `cancelled`.
+- Futuro (fuera de alcance): back real (base de datos, auth, emails) y sincronización con Google Calendar.
 
 ### 8.4 Presupuestos de calidad
 - Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
@@ -218,13 +211,13 @@ Si Fable encuentra una razón técnica fuerte para cambiar algo de esta tabla, l
 │  ├─ assets-credits.md     # origen y crédito de cada imagen
 │  └─ case-study.md         # se construye durante el proyecto
 ├─ src/
-│  ├─ app/                  # rutas (públicas + /admin)
+│  ├─ app/                  # rutas (públicas + /admin demo)
 │  ├─ components/           # ui/, sections/, motion/
-│  ├─ lib/                  # db/, auth/, email/, validation/, booking/
+│  ├─ content/              # proyectos y textos tipados
+│  ├─ lib/                  # validation/, booking/ (slots simulados), mock/
 │  └─ styles/tokens.css
-├─ drizzle/                 # migraciones
 ├─ tests/                   # unit/ y e2e/
-└─ .env.example             # nunca .env real
+└─ .env.example             # solo si alguna vez hace falta una variable; nunca .env real
 ```
 
 ---
@@ -269,7 +262,7 @@ Si Fable encuentra una razón técnica fuerte para cambiar algo de esta tabla, l
 - Footer de la web y README: **"Unofficial concept redesign. Not affiliated with or endorsed by OPUS."**
 - Meta `robots: noindex` en producción, para no competir en buscadores con la web oficial ni parecer ser ella.
 - El flujo de booking muestra un aviso visible: **"Concept project — bookings are not sent to OPUS."** Si esto choca con la conversión, aplicar §5.3, pero el aviso no se elimina.
-- **No** usar emails, teléfonos ni formularios reales de OPUS. Las notificaciones llegan solo a Santiago.
+- **No** usar emails, teléfonos ni formularios reales de OPUS. Sin backend no se envía ninguna notificación: la confirmación lo dice explícitamente ("Demo: nothing was sent.").
 - Créditos de fotógrafos y fuentes en `docs/assets-credits.md` y en un crédito visible cuando aplique.
 
 ---
