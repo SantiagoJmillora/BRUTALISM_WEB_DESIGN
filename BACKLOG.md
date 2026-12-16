@@ -8,9 +8,9 @@
 
 ## ▶ Now
 - **Fase activa:** F6 — FRONTEND (F5 cerrado 2026-12-16)
-- **Siguiente paso exacto:** revisión de Santiago del hi-fi y el prototipo desktop (`03 Desktop` › "F5 · Desktop — Hi-fi (F5-03)", flujo "Desktop main flow") → F6-01 scaffold de Next.js (verificar versiones estables actuales antes de instalar)
+- **Siguiente paso exacto:** F6-01 scaffold de Next.js (verificar versiones estables actuales antes de instalar)
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
-- **Pendiente de Santiago:** revisar F5-03/F5-04 en Figma (cualquier ajuste se itera antes de F6-10)
+- **Pendiente de Santiago:** —
 - **Bloqueos:** —
 
 ## 📥 Inbox (ideas o trabajo nuevo sin clasificar)
@@ -147,3 +147,4 @@
 - 2026-12-16 · push de 4 commits; F3-06 cerrado; F3-07 revisión (contraste OK salvo estados inactivos exentos, links con hit area de 44 px en código, tensiones T1/T2); F4-01 prototipo conectado y probado (iPhone 14); F4-02 specs de motion; F7 descartado por Santiago · Siguiente: aprobaciones + decisiones T1/T2 → F5-01
 - 2026-12-16 · F3-07, F4-01 y F4-02 aprobados; T1 (confirmación honesta) y T2 (admin demo estático) decididas; CLAUDE.md sin backend; F5-01 low-fi desktop: 3 estrategias × 5 vistas · Siguiente: aprobación F5-01
 - 2026-12-16 · F5-01 = D (mezcla de Santiago: Home C · Projects C · Detail A · Studio A · Booking B); F5-02 tokens desktop (nav-height, max-width, breakpoints) + Nav/Footer desktop + card Featured desktop 4:5; F5-03 hi-fi 1440 de Home, Projects, Detail, Studio, Booking (7 estados) y Admin demo (4 pantallas); F5-04 prototipo 1440 × 900 (2 flujos, probado) + motion desktop; F5-05 40 capturas (7,5 MB) en docs/img + diseño en case-study.md · Siguiente: revisión de Santiago → F6-01
+- 2026-12-16 · Revisión de Santiago: hero del Home desktop cambiado a A · Monolith wide (capas D2, nav Dark); resto del Home sigue C; capturas y docs actualizados · Siguiente: F6-01

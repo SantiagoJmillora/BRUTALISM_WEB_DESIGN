@@ -140,7 +140,7 @@ Text styles: `Mobile/<size>` and `Desktop/<size>` for the 9 sizes + `ui-button` 
 Status: **done 2026-12-16** (part of F5, approved by Santiago with the F5-01 D choice). Figma: `01 Foundations` › "F5 · Desktop tokens & components (F5-02)".
 
 - **Grid (verified):** 12 cols · margin 48 · gutter 24 at 1440 → column = 90 px; column *n* starts at `48 + n × 114`. Content max width `layout/max-width` = 1440 (beyond it the page centres, photos keep bleeding).
-- **Type scale:** the `Desktop/*` styles stay as approved (display-xl 360 … caption 13). Check made in hi-fi: "OPUS" at display-xl 360 measures exactly 6 columns (≈ 672 px), so the Home hero is a **6/6 split** (wordmark + headline + CTA in cols 1–6, photo bleeding cols 7–12 at full fold height) instead of the low-fi 4/8. No size change needed; the fluid clamp formula is unchanged.
+- **Type scale:** the `Desktop/*` styles stay as approved (display-xl 360 … caption 13); the fluid clamp formula is unchanged. "OPUS" at display-xl 360 measures 6 columns (≈ 672 px). Home hero = **A · Monolith wide** (Santiago, 2026-12-16): full-bleed REF #1 with the mobile D2 layers (photo → ink band → building cut-out → overlay → "OPUS" display-xl → headline display-l, both paper), Nav · Desktop Dark on top; the CTA is the fixed nav button.
 - **New tokens:**
 
 | Token (Figma · CSS) | Mobile | Desktop | Use |

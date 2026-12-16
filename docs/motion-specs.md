@@ -90,7 +90,7 @@ Same language, tokens and reduced-motion rules as mobile. Desktop adds **richer 
 |---|---|---|---|---|---|
 | Global | Nav · Desktop | Always | Fixed; no hide-on-scroll (the CTA must never disappear) | — | Same |
 | Global | Sticky bottom CTA | — | Not rendered from `lg` up (CTA lives in the nav) | — | — |
-| Home | Hero split P1 | *scrub*, hero top → bottom | Photo column `translateY` 0.7×; "OPUS" 0.45× **upwards** (opposite direction, the split tears apart); headline + CTA fade `opacity 1→0` over the last 40% | linear | Static |
+| Home | Hero A · Monolith wide P1 (same layers as mobile D2) | *scrub*, hero top → bottom | Photo + building cut-out `translateY` 0.7× (locked together); ink band + "OPUS" 0.45× so they sink behind the tower; headline `opacity 1→0` over the first 60%; at full width the band slides fully behind the building, the strongest "type behind the structure" moment of the site | linear | Static layers |
 | Home | Proof cells | `start: "top 85%"` | 4 cells `translateY 16px→0` + `opacity`, stagger `line` | `base` · `enter` | Visible at once |
 | Home | Mosaic cards P2 | *scrub*, card enters → leaves | Inner image at `scale 1.2`; depth by size: 8-col and 12-col cards `translateY ±8%`, 4-col cards `±12%` (small cards travel more → layered mosaic) | linear | Static |
 | Home | Disciplines halves | *scrub* | Left half image `translateY -6%→+6%`, right half `+6%→-6%` (opposite directions) | linear | Static |

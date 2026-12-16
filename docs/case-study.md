@@ -104,7 +104,7 @@ Santiago didn't pick one. He assembled **D** from the parts he liked best: Home 
 
 The remaining states are in `docs/img/f5-03-*`: slot taken, validation, no times, admin cancel, availability and empty.
 
-- **Home.** At its token size (360), the "OPUS" wordmark measures exactly 6 columns. The hero is therefore a 6/6 split, with the photo bleeding the full fold. A 4-cell proof strip and an asymmetric 8+4 / 4+4+4 / 4+8 / 12 mosaic follow.
+- **Home.** The hero was first built as option C's split, with the wordmark on one side and the photo on the other. Seeing it in hi-fi, Santiago swapped it for **A · Monolith wide**: a full-bleed photo using the same layering as mobile (photo → ink band → building cut-out → "OPUS"), which gives the scroll animation room to make the type sink behind the tower. Below it, C stays: a 4-cell proof strip and an asymmetric 8+4 / 4+4+4 / 4+8 / 12 mosaic.
 - **Projects.** A 3-column featured grid, then a full-width sortable archive table.
 - **Detail.** A full-bleed hero, a facts strip with the CTA, a centred reading column and a full-bleed gallery with two-up pairs. The data accordion is open by default.
 - **Studio.** A full-screen ink manifesto and a centred timeline spine with alternating milestones.
@@ -114,7 +114,7 @@ The remaining states are in `docs/img/f5-03-*`: slot taken, validation, no times
 **F5-04 prototype & motion.** The desktop prototype is at 1440 × 900 with two flows (main and admin). The nav stays fixed on scroll, and every link is wired. It was tested end to end: Home → Booking 1 → 2 → 3 → Confirmed → Projects → Detail.
 
 Desktop motion adds the "richer parallax" the brief asked for:
-- The hero split tears apart: photo 0.7×, "OPUS" 0.45× upwards.
+- In the hero, "OPUS" and its ink band (0.45×) sink behind the building (0.7×).
 - Mosaic cards move at different depths depending on their size.
 - The discipline halves move in opposite directions.
 - The Detail facts strip is sticky.

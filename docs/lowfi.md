@@ -148,7 +148,7 @@ Recommendation: **A**.
 
 ## F5-01 · Desktop low-fi (1440 × 900)
 
-Status: **approved 2026-12-16 as D** — Santiago's own mix, built by duplicating frames at the bottom of the board: **Home C · Projects C · Detail A · Studio A · Booking B** (Admin = list + detail, F5-03). Figma: `03 Desktop` › "F5 · Desktop — Low-fi (F5-01)". 3 adaptation strategies, each drawn for the 5 key views (Home, Projects, Detail, Studio, Booking). Grid A desktop: 12 cols · margin 48 · gutter 24. On desktop the nav CTA ("Book a consultation") replaces the mobile sticky CTA.
+Status: **approved 2026-12-16 as D** — Santiago's own mix, built by duplicating frames at the bottom of the board: **Home C · Projects C · Detail A · Studio A · Booking B**; after the hi-fi review the Home **hero** switched to A · Monolith wide (rest of Home stays C) (Admin = list + detail, F5-03). Figma: `03 Desktop` › "F5 · Desktop — Low-fi (F5-01)". 3 adaptation strategies, each drawn for the 5 key views (Home, Projects, Detail, Studio, Booking). Grid A desktop: 12 cols · margin 48 · gutter 24. On desktop the nav CTA ("Book a consultation") replaces the mobile sticky CTA.
 
 | | A — Monolith wide | B — Split index ★ | C — Swiss grid |
 |---|---|---|---|
