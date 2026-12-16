@@ -82,6 +82,36 @@
 | Cancel confirmation panel | Tap Cancel | Panel `translateY 100%→0` | `base` · `enter` (close `fast` · `exit`) | Instant |
 | Status change | Confirm / Cancel done | Tag swaps at once; card `opacity 1→0` before it moves to its new group | `fast` | Instant |
 
-## Figma prototype (F4-01) vs. code
+## Desktop (F5-04, ≥ `breakpoint/lg` 1024)
+
+Same language, tokens and reduced-motion rules as mobile. Desktop adds **richer parallax** because there is room for depth and no iOS scroll constraints. All parallax is ScrollTrigger *scrub*, `transform` only, disabled under reduced motion.
+
+| View | Element | Trigger | Property | Duration · easing | Reduced motion |
+|---|---|---|---|---|---|
+| Global | Nav · Desktop | Always | Fixed; no hide-on-scroll (the CTA must never disappear) | — | Same |
+| Global | Sticky bottom CTA | — | Not rendered from `lg` up (CTA lives in the nav) | — | — |
+| Home | Hero split P1 | *scrub*, hero top → bottom | Photo column `translateY` 0.7×; "OPUS" 0.45× **upwards** (opposite direction, the split tears apart); headline + CTA fade `opacity 1→0` over the last 40% | linear | Static |
+| Home | Proof cells | `start: "top 85%"` | 4 cells `translateY 16px→0` + `opacity`, stagger `line` | `base` · `enter` | Visible at once |
+| Home | Mosaic cards P2 | *scrub*, card enters → leaves | Inner image at `scale 1.2`; depth by size: 8-col and 12-col cards `translateY ±8%`, 4-col cards `±12%` (small cards travel more → layered mosaic) | linear | Static |
+| Home | Disciplines halves | *scrub* | Left half image `translateY -6%→+6%`, right half `+6%→-6%` (opposite directions) | linear | Static |
+| Projects | Featured grid | `start: "top 85%"` per row | Image reveal (global) per row, columns stagger `line` | `slow` · `standard` | Visible at once |
+| Projects | Archive table | Click a sortable header | Rows reorder instantly; new order `opacity 0→1` | `fast` | Instant |
+| Detail | Hero | *scrub* | Photo 0.7× + overlay holds; title 0.45× | linear | Static |
+| Detail | Facts strip | Scroll | `position: sticky` under the nav for one viewport, then releases (CSS) | — | Same |
+| Detail | Full-bleed photos | *scrub* | P2 inner parallax `±10%` at `scale 1.15` | linear | Static |
+| Detail | Two-up pairs | *scrub* | Left image 0.9×, right image 0.75× (pairs drift apart) | linear | Static, aligned |
+| Detail | Accordion | — | **Open by default** on desktop; no motion | — | Same |
+| Studio | Manifesto | On load | Same as mobile; "2006" + manifesto line reveal | `slow` · `enter` | Visible at once |
+| Studio | Timeline spine | *scrub*, `top 70%` → `bottom 70%` | Spine `scaleY 0→1` at the page centre; milestones on alternating sides `translateX ∓24px→0` + `opacity` when the spine passes | `base` · `enter` | Spine full, items visible |
+| Studio | Timeline photos | *scrub* | P2 `±10%`, moving opposite to the milestone side | linear | Static |
+| Booking | Rail | Step change | Current-step marker `scaleY 0→1` (origin top); summary rows appear `opacity 0→1` | `base` · `standard` | Instant |
+| Booking | Right panel | Continue / Back | Same as mobile step forward / back | `base` · `enter` | Instant |
+| Admin | All | — | Instant (tool UI); detail pane swaps at once | 0 | Same |
+
+Performance guard: at most **3 scrubbed layers in the viewport** at once; images use `will-change: transform` only while their trigger is active; if the measured INP is over 200 ms on the target laptop profile, P2 on the mosaic falls back to static.
+
+## Figma prototype (F4-01, F5-04) vs. code
+
+Desktop prototype (F5-04): page `03 Desktop`, device **custom 1440 × 900**, flows "Desktop main flow · Home → Project → Booking → Confirmed" and "Desktop admin demo · Bookings → Cancel / Availability". Same transition mapping as mobile; admin uses instant transitions. Nav · Desktop is fixed on scroll.
 
 Figma cannot draw the ink-panel page transition, so the prototype uses **Push** 400 ms with the `standard` curve for forward navigation, **Back** for back actions, and **Dissolve** 200 ms for Close and the confirmation. Parallax, reveals and the sticky-CTA hide are specified here and built in F6-05 and later.

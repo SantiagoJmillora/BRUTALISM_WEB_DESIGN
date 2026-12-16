@@ -7,10 +7,10 @@
 ---
 
 ## ▶ Now
-- **Fase activa:** F5 — DESKTOP
-- **Siguiente paso exacto:** aprobación de F5-01 (low-fi desktop, `03 Desktop` › "F5 · Desktop — Low-fi (F5-01)"; recomendación B) → F5-02 ajustar grid, escala tipográfica y tokens desktop
+- **Fase activa:** F6 — FRONTEND (F5 cerrado 2026-12-16)
+- **Siguiente paso exacto:** revisión de Santiago del hi-fi y el prototipo desktop (`03 Desktop` › "F5 · Desktop — Hi-fi (F5-03)", flujo "Desktop main flow") → F6-01 scaffold de Next.js (verificar versiones estables actuales antes de instalar)
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
-- **Pendiente de Santiago:** aprobar F5-01 (elegir A, B o C)
+- **Pendiente de Santiago:** revisar F5-03/F5-04 en Figma (cualquier ajuste se itera antes de F6-10)
 - **Bloqueos:** —
 
 ## 📥 Inbox (ideas o trabajo nuevo sin clasificar)
@@ -63,11 +63,11 @@
 - [x] **F4-02** Specs de motion por sección (trigger, propiedad, duración, easing y versión reduced-motion). ✅
 
 ## F5 — DESKTOP (low-fi → hi-fi → prototipo)
-- [~] **F5-01** Low-fi desktop de las vistas clave: opciones de adaptación (no un simple estirado del mobile). ✅
-- [ ] **F5-02** Ajustar grid, escala tipográfica y tokens para desktop.
-- [ ] **F5-03** Hi-fi desktop de todas las vistas. ✅
-- [ ] **F5-04** Prototipo desktop y specs de motion (parallax más rico que en mobile). ✅
-- [ ] **F5-05** Capturas de F1–F5 a `docs/img/` y sección de diseño de `case-study.md`.
+- [x] **F5-01** Low-fi desktop de las vistas clave: opciones de adaptación (no un simple estirado del mobile). ✅ (D = mezcla de Santiago)
+- [x] **F5-02** Ajustar grid, escala tipográfica y tokens para desktop.
+- [x] **F5-03** Hi-fi desktop de todas las vistas. ✅
+- [x] **F5-04** Prototipo desktop y specs de motion (parallax más rico que en mobile). ✅
+- [x] **F5-05** Capturas de F1–F5 a `docs/img/` y sección de diseño de `case-study.md`.
 
 ## F6 — Frontend
 - [ ] **F6-01** Scaffold de Next.js + TS strict + Tailwind v4 + ESLint/Prettier + pnpm (verificando versiones actuales). Deploy inicial a Vercel (preview).
@@ -146,3 +146,4 @@
 - 2026-12-14 · F3-05 aprobado; F3-06 Admin hi-fi: login, dashboard (needs action + upcoming), detalle, confirmación de cancelación, disponibilidad, alta masiva de slots, dashboard vacío; tags de estado con texto · Siguiente: aprobación F3-06
 - 2026-12-16 · push de 4 commits; F3-06 cerrado; F3-07 revisión (contraste OK salvo estados inactivos exentos, links con hit area de 44 px en código, tensiones T1/T2); F4-01 prototipo conectado y probado (iPhone 14); F4-02 specs de motion; F7 descartado por Santiago · Siguiente: aprobaciones + decisiones T1/T2 → F5-01
 - 2026-12-16 · F3-07, F4-01 y F4-02 aprobados; T1 (confirmación honesta) y T2 (admin demo estático) decididas; CLAUDE.md sin backend; F5-01 low-fi desktop: 3 estrategias × 5 vistas · Siguiente: aprobación F5-01
+- 2026-12-16 · F5-01 = D (mezcla de Santiago: Home C · Projects C · Detail A · Studio A · Booking B); F5-02 tokens desktop (nav-height, max-width, breakpoints) + Nav/Footer desktop + card Featured desktop 4:5; F5-03 hi-fi 1440 de Home, Projects, Detail, Studio, Booking (7 estados) y Admin demo (4 pantallas); F5-04 prototipo 1440 × 900 (2 flujos, probado) + motion desktop; F5-05 40 capturas (7,5 MB) en docs/img + diseño en case-study.md · Siguiente: revisión de Santiago → F6-01

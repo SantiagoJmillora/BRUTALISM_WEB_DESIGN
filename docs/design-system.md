@@ -135,6 +135,24 @@ Text styles: `Mobile/<size>` and `Desktop/<size>` for the 9 sizes + `ui-button` 
 - Grid → Tailwind container/grid utilities via `@theme` (`--grid-margin`, `--grid-gutter` as clamp between 16→48 and 16→24).
 - `@media (prefers-reduced-motion: reduce)` overrides `--motion-duration-*` (see Motion).
 
+## Desktop adjustments (F5-02)
+
+Status: **done 2026-12-16** (part of F5, approved by Santiago with the F5-01 D choice). Figma: `01 Foundations` › "F5 · Desktop tokens & components (F5-02)".
+
+- **Grid (verified):** 12 cols · margin 48 · gutter 24 at 1440 → column = 90 px; column *n* starts at `48 + n × 114`. Content max width `layout/max-width` = 1440 (beyond it the page centres, photos keep bleeding).
+- **Type scale:** the `Desktop/*` styles stay as approved (display-xl 360 … caption 13). Check made in hi-fi: "OPUS" at display-xl 360 measures exactly 6 columns (≈ 672 px), so the Home hero is a **6/6 split** (wordmark + headline + CTA in cols 1–6, photo bleeding cols 7–12 at full fold height) instead of the low-fi 4/8. No size change needed; the fluid clamp formula is unchanged.
+- **New tokens:**
+
+| Token (Figma · CSS) | Mobile | Desktop | Use |
+|---|---|---|---|
+| `layout/nav-height` · `--layout-nav-height` | 56 | 72 | Nav bar; content offset for fixed nav and scroll-margin |
+| `layout/max-width` · `--layout-max-width` | 1440 | 1440 | Page container cap |
+| `breakpoint/md` · `--breakpoint-md` | 768 | 768 | Tablet: 8-col grid, nav still "Menu" |
+| `breakpoint/lg` · `--breakpoint-lg` | 1024 | 1024 | Desktop nav with inline links + CTA; **sticky bottom CTA hidden** |
+
+- **Desktop components:** `Nav · Desktop` (Surface Light / Dark; logo · Projects · Studio · Primary CTA 3 cols; 72 px; fixed on scroll) and `Footer · Desktop` (logo, heading-1, CTA 4 cols, links in cols 9–12, rule, disclaimer, photo credits). `Project card` gains `Card=Featured desktop` (432 × 540 image, 4:5, Desktop/* text).
+- **Rule:** from `lg` up the CTA lives in the nav (always visible, top-right) — one dominant CTA per screen is kept; the mobile sticky CTA is not rendered.
+
 ## Components (F2-06)
 
 Status: **approved (2026-11-12) with Santiago's change: input focus = 2 px ink border, no ring.** Figma: `01 Foundations` › "F2 · Components (F2-06)" — 80 component variants, fills/strokes bound to color variables, paddings/gaps to space variables, text to `Mobile/*` styles. Radius 0 everywhere.
