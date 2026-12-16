@@ -8,13 +8,15 @@
 
 ## ▶ Now
 - **Fase activa:** F3 — Hi-fi MOBILE
-- **Siguiente paso exacto:** aprobación de F3-06 Admin hi-fi (sección "F3 · Admin — Hi-fi mobile (F3-06)" en 02 Mobile, bajo el low-fi de Admin) → F3-07 revisión cruzada UX + CRO + a11y
+- **Siguiente paso exacto:** Santiago aprueba F3-07 (docs/review-f3-07.md), F4-01 (prototipo en Figma) y F4-02 (docs/motion-specs.md) y decide T1 (copy de confirmación sin backend) y T2 (admin demo) → F5-01 low-fi desktop
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
-- **Pendiente de Santiago:** —
+- **Pendiente de Santiago:** aprobar F3-07/F4-01/F4-02 · decidir T1 y T2 · ¿actualizar CLAUDE.md (§1, §8, §11) para reflejar que no hay backend?
 - **Bloqueos:** —
 
 ## 📥 Inbox (ideas o trabajo nuevo sin clasificar)
 - Hero WebP con alfa del recorte (≤ 150 KB @ 1200 px) en F6.
+- Mapear categorías de OPUS → chips del booking para el prefill ?type= (tabla en docs/review-f3-07.md §4).
+- Admin sin backend: según T2, demo estático en /admin con datos simulados (posible F6-12).
 
 ---
 
@@ -54,12 +56,12 @@
 - [x] **F3-03** Project detail ✅
 - [x] **F3-04** Studio / About ✅
 - [x] **F3-05** Booking (todos los estados) ✅
-- [~] **F3-06** Admin ✅
-- [ ] **F3-07** Revisión cruzada UX + CRO + accesibilidad (contraste, targets, foco), con tensiones según el protocolo de §5.3. ✅
+- [x] **F3-06** Admin ✅
+- [x] **F3-07** Revisión cruzada UX + CRO + accesibilidad (contraste, targets, foco), con tensiones según el protocolo de §5.3. ✅
 
 ## F4 — Prototipo MOBILE
-- [ ] **F4-01** Prototipo del flujo principal: Home → Project → Booking → Confirmación. ✅
-- [ ] **F4-02** Specs de motion por sección (trigger, propiedad, duración, easing y versión reduced-motion). ✅
+- [x] **F4-01** Prototipo del flujo principal: Home → Project → Booking → Confirmación. ✅
+- [x] **F4-02** Specs de motion por sección (trigger, propiedad, duración, easing y versión reduced-motion). ✅
 
 ## F5 — DESKTOP (low-fi → hi-fi → prototipo)
 - [ ] **F5-01** Low-fi desktop de las vistas clave: opciones de adaptación (no un simple estirado del mobile). ✅
@@ -81,19 +83,20 @@
 - [ ] **F6-10** Responsive desktop completo según F5.
 - [ ] **F6-11** Revisión de rendimiento parcial (imágenes, LCP del hero, CLS de las fuentes).
 
-## F7 — Backend (panel de admin de citas)
-- [ ] **F7-01** Neon Postgres vía Vercel + Drizzle: esquema `admin_user`, `availability_slot` y `booking` (estado, datos del cliente, tipo de proyecto, mensaje). Restricción única para evitar dobles reservas. Migración + seed.
-- [ ] **F7-02** Better Auth: login de un único admin; rutas `/admin/*` protegidas en el servidor.
-- [ ] **F7-03** CRUD de disponibilidad (crear, eliminar y ver horarios). UTC en la base de datos y `America/Bogota` en la UI.
-- [ ] **F7-04** Server Action de reserva: Zod, verificación de que el slot esté libre, transacción, honeypot y rate limit.
-- [ ] **F7-05** Conectar la UI del booking (F6-09) al back real.
-- [ ] **F7-06** Emails con Resend + React Email: confirmación al usuario y aviso al admin.
-- [ ] **F7-07** Dashboard del admin: lista de citas (pendientes, confirmadas, canceladas), detalle, confirmar y cancelar.
-- [ ] **F7-08** `.env.example` completo y variables configuradas en Vercel (preview y producción).
+## F7 — Backend (panel de admin de citas) — ❌ DESCARTADO (2026-12-16)
+> Santiago: el objetivo es mostrar diseño y front; basta con desplegar en Vercel un front navegable. El booking funciona con datos simulados (F6-09). Ver DECISIONS.
+- ~~**F7-01** Neon Postgres vía Vercel + Drizzle: esquema `admin_user`, `availability_slot` y `booking` (estado, datos del cliente, tipo de proyecto, mensaje). Restricción única para evitar dobles reservas. Migración + seed.~~
+- ~~**F7-02** Better Auth: login de un único admin; rutas `/admin/*` protegidas en el servidor.~~
+- ~~**F7-03** CRUD de disponibilidad (crear, eliminar y ver horarios). UTC en la base de datos y `America/Bogota` en la UI.~~
+- ~~**F7-04** Server Action de reserva: Zod, verificación de que el slot esté libre, transacción, honeypot y rate limit.~~
+- ~~**F7-05** Conectar la UI del booking (F6-09) al back real.~~
+- ~~**F7-06** Emails con Resend + React Email: confirmación al usuario y aviso al admin.~~
+- ~~**F7-07** Dashboard del admin: lista de citas (pendientes, confirmadas, canceladas), detalle, confirmar y cancelar.~~
+- ~~**F7-08** `.env.example` completo y variables configuradas en Vercel (preview y producción).~~
 
 ## F8 — QA
-- [ ] **F8-01** Unit tests (Vitest): lógica de slots, validaciones y transiciones de estado.
-- [ ] **F8-02** E2E (Playwright): reserva completa, intento de doble reserva y login + confirmación desde el admin.
+- [ ] **F8-01** Unit tests (Vitest): validaciones Zod del booking, generación de slots simulados y lógica de pasos.
+- [ ] **F8-02** E2E (Playwright): reserva completa (simulada) y sus estados de error y vacío; navegación principal.
 - [ ] **F8-03** Accesibilidad: axe, navegación por teclado, lector de pantalla básico y reduced-motion.
 - [ ] **F8-04** Lighthouse mobile y desktop según los presupuestos de §8.4; corregir lo que falle.
 - [ ] **F8-05** Pruebas en dispositivos reales (iOS Safari y Android Chrome) y en ambos PCs.
@@ -141,3 +144,4 @@
 - 2026-12-14 · F3-03 aprobado (galería a color); F3-04 Studio hi-fi armado (manifiesto + 2006, latest recognition, timeline verificado con fotos a color, people/clients como texto, CTA final en el footer); secciones Booking/Admin low-fi desplazadas abajo · Siguiente: aprobación F3-04
 - 2026-12-14 · F3-04 aprobado; F3-05 Booking hi-fi: 3 pasos + confirmado + slot tomado + validación + sin horarios, solo con componentes (Chip, Slot, Input, Alert, Concept notice), barra fija Back/Continue · Siguiente: aprobación F3-05
 - 2026-12-14 · F3-05 aprobado; F3-06 Admin hi-fi: login, dashboard (needs action + upcoming), detalle, confirmación de cancelación, disponibilidad, alta masiva de slots, dashboard vacío; tags de estado con texto · Siguiente: aprobación F3-06
+- 2026-12-16 · push de 4 commits; F3-06 cerrado; F3-07 revisión (contraste OK salvo estados inactivos exentos, links con hit area de 44 px en código, tensiones T1/T2); F4-01 prototipo conectado y probado (iPhone 14); F4-02 specs de motion; F7 descartado por Santiago · Siguiente: aprobaciones + decisiones T1/T2 → F5-01

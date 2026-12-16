@@ -9,6 +9,12 @@
 > Contexto: ... | Opciones: A, B, C | Elegida: B | Por qué: ... | Tensión: sí/no
 > ```
 
+## 2026-12-16 — Backend descartado (F7) · solo front navegable en Vercel
+Contexto: Santiago quiere que el proyecto muestre su capacidad de diseñar y construir webs; el back no aporta a ese objetivo. | Opciones: A) back completo (Neon + Drizzle + Better Auth + Resend), B) solo front con booking simulado | Elegida: B | Por qué: foco en diseño, motion y front; menos costo y mantenimiento. Consecuencias: se quitan del stack Neon, Drizzle, Better Auth y Resend; el booking usa datos simulados (F6-09); la confirmación y el admin necesitan decisión (T1/T2 en docs/review-f3-07.md). | Tensión: sí (T1: copy honesto en la confirmación)
+
+## 2026-12-16 — Admin hi-fi cerrado (F3-06)
+Contexto: 7 pantallas (login, dashboard, detalle, confirmación de cancelación, disponibilidad, alta masiva, vacío). | Elegida: layout A del low-fi con tags de estado con texto y acciones destructivas confirmadas | Por qué: menor riesgo y accesible. Santiago pidió avanzar a F3-07 sin cambios. | Tensión: no
+
 ## 2026-12-14 — Booking hi-fi approved (F3-05)
 Contexto: hi-fi del flujo A (proyecto → horario → datos → confirmado) + slot tomado, validación y sin horarios. | Elegida: modo foco (sin nav/footer, solo logo + Close), barra fija Back/Continue, progreso en 3 segmentos, aviso de concepto siempre visible, estados no dependientes del color (horario tomado tachado, errores con ícono + texto, foco en el resumen de errores). | Por qué: mínima distracción y fricción en el paso que convierte. | Tensión: no
 
