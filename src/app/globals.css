@@ -117,6 +117,66 @@
   line-height: var(--font-line-height-ui);
 }
 
+/* Link (F2-06): body size, SemiBold. */
+@utility type-link {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text-strong);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-text);
+}
+
+/* Body-l in SemiBold: mobile footer links (18 px, F2-06 Footer). */
+@utility type-body-l-strong {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text-strong);
+  font-size: var(--font-size-body-l);
+  line-height: var(--font-line-height-text);
+}
+
+/* Width of N grid columns plus the gutters between them: w-span-3 = 318 px at 1440 (F5-02). */
+@utility w-span-* {
+  width: calc(
+    var(--grid-column-width) * --value(integer) + var(--grid-gutter) *
+      (--value(integer) - 1)
+  );
+}
+
+/* Page grid: grid/columns · margin · gutter, capped at layout/max-width. */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+/* Border widths from tokens (Tailwind's border-N utilities are raw px). */
+@utility border-hairline {
+  border-width: var(--border-width-hairline);
+}
+
+@utility border-default {
+  border-width: var(--border-width-default);
+}
+
+@utility border-b-hairline {
+  border-bottom-width: var(--border-width-hairline);
+}
+
+@utility border-t-hairline {
+  border-top-width: var(--border-width-hairline);
+}
+
+@utility border-b-default {
+  border-bottom-width: var(--border-width-default);
+}
+
+@utility border-t-default {
+  border-top-width: var(--border-width-default);
+}
+
 @layer base {
   html {
     background-color: var(--color-paper);
@@ -132,14 +192,32 @@
     line-height: var(--font-line-height-text);
   }
 
-  /* Dark surfaces (ink background) flip the focus ring to paper. */
-  [data-surface="dark"] {
-    --color-focus: var(--color-paper);
+  /*
+   * Focus (F2-06): a 2 px paper gap + 3 px ink ring, i.e. `0 0 0 2px paper, 0 0 0 5px ink`,
+   * inverted on dark surfaces. The transparent outline keeps a visible ring in forced-colors mode.
+   * Inputs override this with a 2 px ink border (see the Input component).
+   */
+  :root {
+    --focus-gap-color: var(--color-paper);
   }
 
-  /* Brutalist focus: never removed, always a solid 3 px ring with a 2 px gap. */
+  [data-surface="dark"] {
+    --color-focus: var(--color-paper);
+    --focus-gap-color: var(--color-ink);
+  }
+
   :focus-visible {
-    outline: var(--border-width-focus) solid var(--color-focus);
+    outline: var(--border-width-focus) solid transparent;
     outline-offset: var(--focus-offset);
+    box-shadow:
+      0 0 0 var(--focus-offset) var(--focus-gap-color),
+      0 0 0 calc(var(--focus-offset) + var(--border-width-focus))
+        var(--color-focus);
+  }
+
+  /* Programmatic focus targets (skip-link target, page <h1> after navigation) are not controls: no ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
   }
 }

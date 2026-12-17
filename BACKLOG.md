@@ -74,7 +74,7 @@
 ## F6 — Frontend
 - [x] **F6-01** Scaffold de Next.js + TS strict + Tailwind v4 + ESLint/Prettier + pnpm (verificando versiones actuales). Deploy inicial a Vercel (preview).
 - [x] **F6-02** `tokens.css` + `@theme`, idéntico a los tokens de Figma; fuentes con `next/font`.
-- [ ] **F6-03** Layout global: nav, sticky CTA mobile, footer con disclaimer, `noindex`, metadata base.
+- [x] **F6-03** Layout global: nav, sticky CTA mobile, footer con disclaimer, `noindex`, metadata base.
 - [ ] **F6-04** Componentes UI base (de F2-06), con estados y accesibilidad.
 - [ ] **F6-05** Capa de motion: provider de GSAP + ScrollTrigger + Lenis, hook de reduced-motion y limpieza al desmontar.
 - [ ] **F6-06** Home.
@@ -153,3 +153,4 @@
 - 2026-12-16 · F6-01 scaffold: Next.js 16.5.2 (App Router, Turbopack, src/), React 19.3, TS 5.9 strict, Tailwind 4.3.5, ESLint 10 flat + Prettier (plugin Tailwind), pnpm 12.29 vía corepack, noindex; lint/typecheck/format/build en verde · Siguiente: conectar Vercel (Santiago) → F6-02
 - 2026-12-16 · Vercel conectado; 1.er build falló (`STATIC_BUILD_NO_OUT_DIR`: preset "Other" porque `main` no tenía app) → preset Next.js; preview Ready y verificado (título, lang en, noindex, disclaimer, 0 errores de consola); F6-01 cerrado · Siguiente: merge a main → F6-02
 - 2026-12-16 · F6-01 en main; F6-02: tokens.css (84 variables leídas de Figma, 1:1) con `@theme static` + `:root`, tipografía fluida con clamp calculado por script, utilidades `type-*` (una por text style), fuentes con next/font, foco brutalista; token nuevo `font/line-height/ui` (también en Figma); verificado a 390 y 1440 · Siguiente: F6-03
+- 2026-12-16 · Santiago: terminar todo F6 (OK permanente de push/merge por tarea en verde, fotos de OPUS optimizadas en el repo, tests unitarios de lógica, revisión externa cada 3 tareas). F6-03: grupo de rutas (site) con nav fija (Dark en Home, menú mobile con foco atrapado y Esc, CTA en la nav desde lg), sticky CTA que se oculta con el footer, footer 12 col, skip link, foco al h1 tras navegar, metadata base (title template, noindex), página /credits; logo como sprite SVG · Siguiente: F6-04

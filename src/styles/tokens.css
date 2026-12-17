@@ -72,6 +72,14 @@
   --grid-columns: 4;
   --grid-margin: clamp(1rem, 0.2571rem + 3.0476vw, 3rem); /* 16 → 48 */
   --grid-gutter: clamp(1rem, 0.8143rem + 0.7619vw, 1.5rem); /* 16 → 24 */
+  /* Derived: one column of the page grid (90 px at 1440). Used by the w-span-N utility. */
+  --grid-column-width: calc(
+    (
+        min(100vw, var(--layout-max-width)) - 2 * var(--grid-margin) -
+          (var(--grid-columns) - 1) * var(--grid-gutter)
+      ) /
+      var(--grid-columns)
+  );
 
   /* Type (F2-01). Families come from next/font (see src/app/fonts.ts). */
   --font-family-display:
