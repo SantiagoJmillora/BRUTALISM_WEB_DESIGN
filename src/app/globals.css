@@ -125,6 +125,22 @@
   line-height: var(--font-line-height-text);
 }
 
+/* The focus ring as a utility, for controls whose focus lives on a hidden input (chips, slots). */
+@utility focus-ring {
+  box-shadow:
+    0 0 0 var(--focus-offset) var(--focus-gap-color),
+    0 0 0 calc(var(--focus-offset) + var(--border-width-focus))
+      var(--color-focus);
+}
+
+/* Small in SemiBold: field labels, field errors, concept notice (F2-06). */
+@utility type-small-strong {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text-strong);
+  font-size: var(--font-size-small);
+  line-height: var(--font-line-height-text);
+}
+
 /* Body-l in SemiBold: mobile footer links (18 px, F2-06 Footer). */
 @utility type-body-l-strong {
   font-family: var(--font-family-text);
