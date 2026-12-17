@@ -8,7 +8,8 @@
 
 ## ▶ Now
 - **Fase activa:** F6 — FRONTEND (F5 cerrado 2026-12-16)
-- **Siguiente paso exacto:** F6-01 en rama `feat/F6-01-scaffold` (scaffold listo y en verde); falta el deploy preview en Vercel, que requiere que Santiago conecte el repo en vercel.com → luego F6-02 tokens.css
+- **Siguiente paso exacto:** merge de `feat/F6-01-scaffold` a `main` (con OK de Santiago) → F6-02 `tokens.css` + `@theme` + fuentes con `next/font`
+- **Vercel:** proyecto conectado (Framework Preset = Next.js, puesto a mano porque se creó cuando `main` solo tenía docs). Producción = `main`; cada rama tiene preview protegido por login de Vercel (revisar desde el Chrome de Santiago)
 - **Herramientas:** `corepack enable` falla por permisos en Program Files; usar `corepack pnpm <cmd>` (pnpm 12.29.0 fijado en `packageManager`)
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
 - **Pendiente de Santiago:** —
@@ -71,7 +72,7 @@
 - [x] **F5-05** Capturas de F1–F5 a `docs/img/` y sección de diseño de `case-study.md`.
 
 ## F6 — Frontend
-- [~] **F6-01** Scaffold de Next.js + TS strict + Tailwind v4 + ESLint/Prettier + pnpm (verificando versiones actuales). Deploy inicial a Vercel (preview).
+- [x] **F6-01** Scaffold de Next.js + TS strict + Tailwind v4 + ESLint/Prettier + pnpm (verificando versiones actuales). Deploy inicial a Vercel (preview).
 - [ ] **F6-02** `tokens.css` + `@theme`, idéntico a los tokens de Figma; fuentes con `next/font`.
 - [ ] **F6-03** Layout global: nav, sticky CTA mobile, footer con disclaimer, `noindex`, metadata base.
 - [ ] **F6-04** Componentes UI base (de F2-06), con estados y accesibilidad.
@@ -150,3 +151,4 @@
 - 2026-12-16 · F5-01 = D (mezcla de Santiago: Home C · Projects C · Detail A · Studio A · Booking B); F5-02 tokens desktop (nav-height, max-width, breakpoints) + Nav/Footer desktop + card Featured desktop 4:5; F5-03 hi-fi 1440 de Home, Projects, Detail, Studio, Booking (7 estados) y Admin demo (4 pantallas); F5-04 prototipo 1440 × 900 (2 flujos, probado) + motion desktop; F5-05 40 capturas (7,5 MB) en docs/img + diseño en case-study.md · Siguiente: revisión de Santiago → F6-01
 - 2026-12-16 · Revisión de Santiago: hero del Home desktop cambiado a A · Monolith wide (capas D2, nav Dark); resto del Home sigue C; capturas y docs actualizados · Siguiente: F6-01
 - 2026-12-16 · F6-01 scaffold: Next.js 16.5.2 (App Router, Turbopack, src/), React 19.3, TS 5.9 strict, Tailwind 4.3.5, ESLint 10 flat + Prettier (plugin Tailwind), pnpm 12.29 vía corepack, noindex; lint/typecheck/format/build en verde · Siguiente: conectar Vercel (Santiago) → F6-02
+- 2026-12-16 · Vercel conectado; 1.er build falló (`STATIC_BUILD_NO_OUT_DIR`: preset "Other" porque `main` no tenía app) → preset Next.js; preview Ready y verificado (título, lang en, noindex, disclaimer, 0 errores de consola); F6-01 cerrado · Siguiente: merge a main → F6-02
