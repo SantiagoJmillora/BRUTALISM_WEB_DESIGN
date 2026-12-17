@@ -80,7 +80,7 @@ Status: **A approved (2026-11-12): Swiss 4/12, base-4 spacing; B's hairline colu
 
 ### Spacing scale (shared)
 `space/N = N × 4 px` (CSS `--space-N`, Tailwind-compatible): 0 · 1=4 · 2=8 · 3=12 · 4=16 · 6=24 · 8=32 · 12=48 · 16=64 · 24=96 · 32=128 · 48=192.
-Usage: 1–3 inside components · 4 = mobile margin/default gap · 6–8 between blocks · 12–16 between mobile sections · 24–48 desktop sections. Touch targets ≥ 44 px (48 in practice). Section rhythm: `--space-section: clamp(4rem, 2.5rem + 6vw, 10rem)`.
+Usage: 1–3 inside components · 4 = mobile margin/default gap · 6–8 between blocks · 12–16 between mobile sections · 24–48 desktop sections. Touch targets ≥ 44 px (48 in practice). Section rhythm: `--space-section` 64 → 160 (fluid, same formula as type: `clamp(4rem, 1.7714rem + 9.1429vw, 10rem)`).
 
 Recommendation: **A**, borrowing B's hairline column rules only as ornament in selected sections (spec sheet, Studio timeline).
 
@@ -130,10 +130,21 @@ Figma: **Variables** (free plan = 1 mode per collection) + **Text styles**. Shee
 Text styles: `Mobile/<size>` and `Desktop/<size>` for the 9 sizes + `ui-button` (Barlow SemiBold), font size **bound** to the matching variable.
 
 ### Mapping to code (`src/styles/tokens.css`, built in F6-02)
-- Colors, space, radius, borders, families, weights, line-heights, motion → 1:1 CSS custom properties (`--color-accent: #FF5B14;`, `--space-4: 1rem;` …).
-- The two responsive collections collapse into **one fluid token** in code: `--font-size-body: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);` (min = Mobile value, max = Desktop value, formula in Typography). Same for `--space-section`.
-- Grid → Tailwind container/grid utilities via `@theme` (`--grid-margin`, `--grid-gutter` as clamp between 16→48 and 16→24).
-- `@media (prefers-reduced-motion: reduce)` overrides `--motion-duration-*` (see Motion).
+
+Status: **done 2026-12-16.** Values read from the Figma Variables the same day (all 84 matched this file; 1 added, see below → 85).
+
+- **`src/styles/tokens.css`** is the single source of truth:
+  - `@theme static` holds the tokens whose names are also Tailwind namespaces: `--color-*` (Tailwind's default palette cleared), `--breakpoint-md` 48rem / `--breakpoint-lg` 64rem (others cleared), `--radius-none` (others cleared), no shadows, `--spacing: 0.25rem` (so `p-4` = `space/4`).
+  - `:root` holds the rest 1:1 (`--space-N`, `--border-width-*`, `--focus-offset`, `--touch-min`, `--layout-*`, `--grid-*`, `--font-family-*`, `--font-weight-*`, `--font-line-height-*`, `--font-letter-spacing-display`, `--font-size-*`, `--motion-*`).
+- **Fluid values:** the two responsive collections collapse into one token, `clamp(min, min − slope·3.9px + slope·vw, max)` with `slope = (max − min) / 10.5` (computed by script, 4 decimals). E.g. `--font-size-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem)`. Same formula for `--space-section` (64 → 160), `--grid-margin` (16 → 48) and `--grid-gutter` (16 → 24).
+- **Stepped values:** `--layout-nav-height` 56 → 72 and `--grid-columns` 4 → 8 (md) → 12 (lg) switch by media query.
+- **Fonts:** `src/app/fonts.ts` loads Barlow Condensed 700/900, Barlow 400/600 and IBM Plex Mono 400 (not preloaded) with `next/font/google`; their CSS variables feed `--font-family-*`.
+- **Tailwind mapping** (`src/app/globals.css`, `@theme inline`): `font-display · font-heading · font-text · font-mono`, `text-display-xl … text-caption` (size + role line-height; Tailwind's default sizes cleared), `ease-standard · enter · exit`.
+- **Text styles → utilities:** `type-display-xl`, `type-display-l`, `type-heading-1/2/3`, `type-body-l`, `type-body`, `type-small`, `type-caption`, `type-ui-button` (`@utility`, one per Figma text style: family + weight + size + line-height + tracking). Components use these, not hand-made combinations.
+- **New token:** `font/line-height/ui` = 100 % (`--font-line-height-ui: 1`), the line-height of the `ui-button` text style; added to Figma too.
+- **Base:** paper background, ink text, body size; `:focus-visible` = 3 px solid `--color-focus` + 2 px offset; `[data-surface="dark"]` flips `--color-focus` to paper.
+- `@media (prefers-reduced-motion: reduce)` sets `--motion-duration-base/slow/xslow` and `--motion-stagger-line` to 0 (`fast` survives for fades). Parallax factors stay; the motion layer (F6-05) skips parallax.
+- Checked in the browser: at 390 px `display-xl` = 150 px, margin 16; at ≥ 1440 px 360 px, margin 48; the three families load.
 
 ## Desktop adjustments (F5-02)
 

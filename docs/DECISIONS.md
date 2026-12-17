@@ -9,6 +9,9 @@
 > Contexto: ... | Opciones: A, B, C | Elegida: B | Por qué: ... | Tensión: sí/no
 > ```
 
+## 2026-12-16 — Tokens en código (F6-02)
+Contexto: pasar las variables de Figma a CSS sin valores sueltos. | Opciones: A) todo en `@theme` con nombres de Tailwind (`--text-*`), B) todo en `:root` y mapear con `@theme inline`, C) mixto. | Elegida: **C** — `@theme static` solo para los namespaces que coinciden con el nombre del token (`--color-*`, `--breakpoint-*`, `--radius-*`), `:root` para el resto con los nombres exactos de Figma (`--font-size-display-xl`, `--motion-duration-fast`…), y `@theme inline` en globals.css para generar utilidades (`text-*`, `font-*`, `ease-*`). Se borran la paleta, los tamaños, radios, sombras y breakpoints por defecto de Tailwind, así no se pueden usar valores fuera del sistema. Los text styles de Figma pasan a utilidades `type-*`. | Por qué: los nombres en CSS quedan idénticos a Figma (regla §6.2) y Tailwind sigue generando utilidades. | Tensión: no
+
 ## 2026-12-16 — Versiones del scaffold (F6-01)
 Contexto: verificadas en el registro npm y la doc oficial de Next.js el mismo día. | Elegidas: Next 16.5.2 + React 19.3.1 (scaffold oficial `create-next-app`, Turbopack, Cache Components activado por defecto), Tailwind 4.3.5 vía `@tailwindcss/turbopack`, ESLint 10 flat + `eslint-config-prettier/flat`, Prettier 3.10 + `prettier-plugin-tailwindcss`, pnpm 12.29. **TypeScript 5.9, no 7.0**: Next documenta TS 7 como experimental (sin API de compilador JS); se revisa cuando sea estable en Next. | Aviso conocido: los plugins de eslint-config-next declaran peer `eslint ≤ 9`; el lint corre bien con ESLint 10 (es el que instala el scaffold oficial). | Tensión: no
 

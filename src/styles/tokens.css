@@ -1,0 +1,174 @@
+/*
+ * Design tokens: single source of truth in code.
+ * Mirrors the Figma Variables in "Campo de prueba" › 01 Foundations (F2-05 + F5-02), 1:1 by name:
+ * Figma `color/ink` → CSS `--color-ink`. Components never use raw hex/px values: add a token instead.
+ *
+ * - `@theme static` holds the tokens whose names are also Tailwind namespaces (color, breakpoint,
+ *   radius); `static` emits every variable even when no utility uses it.
+ * - `:root` holds the rest. The Figma "Responsive · Mobile 390 / Desktop 1440" collections collapse
+ *   into fluid clamp() values between 390 and 1440 px: clamp(min, min − slope·3.9px + slope·vw, max),
+ *   slope = (max − min) / 10.5 vw. Grid columns and nav height switch at `breakpoint/lg`.
+ * - The Tailwind mapping (font, text, ease utilities) lives in `src/app/globals.css`.
+ */
+
+@theme static {
+  /* Color (F2-02, option A). Contrast ratios in docs/design-system.md. */
+  --color-*: initial;
+  --color-ink: #111111;
+  --color-paper: #f2f0eb;
+  --color-muted: #5c5a55;
+  --color-concrete: #c9c6bf;
+  --color-accent: #ff5b14;
+  --color-on-accent: #111111;
+  --color-error: #b3001b;
+  --color-success: #1e6b34;
+  --color-focus: #111111;
+  --color-overlay: rgb(17 17 17 / 65%);
+
+  /* Breakpoints (F5-02): md 768 px, lg 1024 px. In rem so Tailwind sorts them correctly. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  /* Radius: brutalist, always 0. */
+  --radius-*: initial;
+  --radius-none: 0;
+
+  /* No shadows in the system. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  /* Tailwind spacing base: `p-4` = 4 × 0.25rem = 16 px = `space/4`. */
+  --spacing: 0.25rem;
+}
+
+:root {
+  /* Space (F2-03): space/N = N × 4 px */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-48: 12rem;
+  --space-section: clamp(4rem, 1.7714rem + 9.1429vw, 10rem); /* 64 → 160 */
+
+  /* Borders, focus, touch */
+  --border-width-hairline: 1px;
+  --border-width-default: 2px;
+  --border-width-focus: 3px;
+  --focus-offset: 2px;
+  --touch-min: 2.75rem; /* 44 px */
+
+  /* Layout & grid (F2-03, F5-02) */
+  --layout-max-width: 90rem; /* 1440 px */
+  --layout-nav-height: 3.5rem; /* 56 px; 72 px from lg */
+  --grid-columns: 4;
+  --grid-margin: clamp(1rem, 0.2571rem + 3.0476vw, 3rem); /* 16 → 48 */
+  --grid-gutter: clamp(1rem, 0.8143rem + 0.7619vw, 1.5rem); /* 16 → 24 */
+
+  /* Type (F2-01). Families come from next/font (see src/app/fonts.ts). */
+  --font-family-display:
+    var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-family-heading:
+    var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-family-text: var(--font-barlow), Arial, sans-serif;
+  --font-family-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-weight-display: 900;
+  --font-weight-heading: 700;
+  --font-weight-text: 400;
+  --font-weight-text-strong: 600;
+  --font-weight-mono: 400;
+  --font-line-height-display: 0.86;
+  --font-line-height-heading: 0.95;
+  --font-line-height-text: 1.5;
+  --font-line-height-mono: 1.4;
+  --font-line-height-ui: 1; /* ui-button text style (100%) */
+  --font-letter-spacing-display: -0.015em;
+
+  /* Fluid type scale: Mobile 390 value → Desktop 1440 value */
+  --font-size-display-xl: clamp(
+    9.375rem,
+    4.5rem + 20vw,
+    22.5rem
+  ); /* 150 → 360 */
+  --font-size-display-l: clamp(
+    3.375rem,
+    1.6571rem + 7.0476vw,
+    8rem
+  ); /* 54 → 128 */
+  --font-size-heading-1: clamp(
+    2.5rem,
+    1.7571rem + 3.0476vw,
+    4.5rem
+  ); /* 40 → 72 */
+  --font-size-heading-2: clamp(
+    1.75rem,
+    1.2857rem + 1.9048vw,
+    3rem
+  ); /* 28 → 48 */
+  --font-size-heading-3: clamp(
+    1.25rem,
+    1.0643rem + 0.7619vw,
+    1.75rem
+  ); /* 20 → 28 */
+  --font-size-body-l: clamp(
+    1.125rem,
+    1.0786rem + 0.1905vw,
+    1.25rem
+  ); /* 18 → 20 */
+  --font-size-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem); /* 16 → 18 */
+  --font-size-small: clamp(
+    0.875rem,
+    0.8518rem + 0.0952vw,
+    0.9375rem
+  ); /* 14 → 15 */
+  --font-size-caption: clamp(
+    0.75rem,
+    0.7268rem + 0.0952vw,
+    0.8125rem
+  ); /* 12 → 13 */
+
+  /* Motion (F2-04, option A "Mechanical") */
+  --motion-duration-fast: 100ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 400ms;
+  --motion-duration-xslow: 700ms;
+  --motion-easing-standard: cubic-bezier(0.7, 0, 0.3, 1);
+  --motion-easing-enter: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --motion-easing-exit: cubic-bezier(0.7, 0, 1, 0.5);
+  --motion-stagger-line: 60ms;
+  --motion-parallax-photo: 0.7;
+  --motion-parallax-type: 0.45;
+  --motion-overlay-opacity: 0.65;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --layout-nav-height: 4.5rem; /* 72 px */
+    --grid-columns: 12;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  :root {
+    --grid-columns: 8;
+  }
+}
+
+/* Reduced motion: no movement; only short fades (fast) survive. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-xslow: 0ms;
+    --motion-stagger-line: 0ms;
+    /* Parallax factors stay: the motion layer (F6-05) skips parallax entirely under reduced motion. */
+  }
+}

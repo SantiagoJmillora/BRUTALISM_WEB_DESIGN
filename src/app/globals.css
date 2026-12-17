@@ -1,3 +1,145 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-/* Design tokens (src/styles/tokens.css) and @theme mapping arrive in F6-02. */
+/*
+ * Tailwind mapping of the design tokens. `inline` writes var(--token) into each utility,
+ * so the values always come from src/styles/tokens.css (and from next/font for families).
+ */
+@theme inline {
+  /* font-display · font-heading · font-text · font-mono (font-sans = text, the page default) */
+  --font-sans: var(--font-family-text);
+  --font-display: var(--font-family-display);
+  --font-heading: var(--font-family-heading);
+  --font-text: var(--font-family-text);
+  --font-mono: var(--font-family-mono);
+
+  /* text-display-xl … text-caption: fluid size + the line-height of its role */
+  --text-*: initial;
+  --text-display-xl: var(--font-size-display-xl);
+  --text-display-xl--line-height: var(--font-line-height-display);
+  --text-display-l: var(--font-size-display-l);
+  --text-display-l--line-height: var(--font-line-height-display);
+  --text-heading-1: var(--font-size-heading-1);
+  --text-heading-1--line-height: var(--font-line-height-heading);
+  --text-heading-2: var(--font-size-heading-2);
+  --text-heading-2--line-height: var(--font-line-height-heading);
+  --text-heading-3: var(--font-size-heading-3);
+  --text-heading-3--line-height: var(--font-line-height-heading);
+  --text-body-l: var(--font-size-body-l);
+  --text-body-l--line-height: var(--font-line-height-text);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--font-line-height-text);
+  --text-small: var(--font-size-small);
+  --text-small--line-height: var(--font-line-height-text);
+  --text-caption: var(--font-size-caption);
+  --text-caption--line-height: var(--font-line-height-mono);
+
+  /* ease-standard · ease-enter · ease-exit */
+  --ease-*: initial;
+  --ease-standard: var(--motion-easing-standard);
+  --ease-enter: var(--motion-easing-enter);
+  --ease-exit: var(--motion-easing-exit);
+}
+
+/*
+ * Text styles: one utility per Figma text style (Mobile/* and Desktop/* collapse into one fluid
+ * style). Use these in components instead of combining font/size/weight utilities by hand.
+ */
+@utility type-display-xl {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--font-line-height-display);
+  letter-spacing: var(--font-letter-spacing-display);
+}
+
+@utility type-display-l {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-display-l);
+  line-height: var(--font-line-height-display);
+  letter-spacing: var(--font-letter-spacing-display);
+}
+
+@utility type-heading-1 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  font-size: var(--font-size-heading-1);
+  line-height: var(--font-line-height-heading);
+}
+
+@utility type-heading-2 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  font-size: var(--font-size-heading-2);
+  line-height: var(--font-line-height-heading);
+}
+
+@utility type-heading-3 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  font-size: var(--font-size-heading-3);
+  line-height: var(--font-line-height-heading);
+}
+
+@utility type-body-l {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text);
+  font-size: var(--font-size-body-l);
+  line-height: var(--font-line-height-text);
+}
+
+@utility type-body {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-text);
+}
+
+@utility type-small {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text);
+  font-size: var(--font-size-small);
+  line-height: var(--font-line-height-text);
+}
+
+@utility type-caption {
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-mono);
+  font-size: var(--font-size-caption);
+  line-height: var(--font-line-height-mono);
+}
+
+@utility type-ui-button {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text-strong);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-ui);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-family-text);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-height-text);
+  }
+
+  /* Dark surfaces (ink background) flip the focus ring to paper. */
+  [data-surface="dark"] {
+    --color-focus: var(--color-paper);
+  }
+
+  /* Brutalist focus: never removed, always a solid 3 px ring with a 2 px gap. */
+  :focus-visible {
+    outline: var(--border-width-focus) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+}
