@@ -3,6 +3,14 @@
 import { useState } from "react";
 import mova from "@/assets/images/projects/mova/card.jpg";
 import plaza from "@/assets/images/projects/plaza-de-la-libertad/card.jpg";
+import Image from "next/image";
+import hero from "@/assets/images/home/hero-photo.jpg";
+import {
+  ImageReveal,
+  LineReveal,
+  ParallaxLayer,
+  RowsReveal,
+} from "@/components/motion/reveal";
 import { Accordion } from "@/components/ui/accordion";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -206,6 +214,52 @@ export function Kit() {
           <Alert kind="success">Slots added</Alert>
           <ConceptNotice />
         </div>
+      </Section>
+
+      <Section title="Motion">
+        <div
+          className="relative h-[70vh] overflow-hidden bg-ink"
+          data-testid="p1"
+        >
+          <ParallaxLayer speed="photo" className="absolute inset-0">
+            <Image
+              src={hero}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </ParallaxLayer>
+          <ParallaxLayer
+            speed="type"
+            fadeUntil={0.6}
+            className="absolute inset-x-4 bottom-8"
+          >
+            <p className="type-display-l text-paper">Parallax P1</p>
+          </ParallaxLayer>
+        </div>
+        <LineReveal
+          as="h3"
+          className="type-heading-1"
+          lines={["Line reveal,", "one line at a time."]}
+        />
+        <RowsReveal>
+          <SpecList items={[{ label: "Row", value: "One" }]} />
+          <SpecList items={[{ label: "Row", value: "Two" }]} />
+          <SpecList items={[{ label: "Row", value: "Three" }]} />
+        </RowsReveal>
+        <ImageReveal
+          className="aspect-4/5 md:w-span-4"
+          parallax={{ range: 10, scale: 1.2 }}
+        >
+          <Image
+            src={plaza}
+            alt="Plaza de la Libertad"
+            fill
+            sizes="(width >= 48rem) 40vw, 100vw"
+            className="object-cover"
+          />
+        </ImageReveal>
       </Section>
 
       <Section title="Project card">

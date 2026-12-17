@@ -237,3 +237,17 @@
     box-shadow: none;
   }
 }
+
+/*
+ * Motion layer (F6-05): before hydration, with motion allowed, elements that will be revealed
+ * stay hidden so they do not flash. The inline script in the root layout sets the flag and clears
+ * it after 4 s as a failsafe; MotionProvider clears it as soon as the reveals hold their states.
+ */
+html[data-motion="pending"] [data-motion-hide],
+html[data-motion="pending"] [data-motion-rows] > * {
+  visibility: hidden;
+}
+
+html[data-motion="pending"] [data-motion-block] {
+  visibility: visible;
+}

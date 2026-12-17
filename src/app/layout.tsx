@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { fontVariables } from "./fonts";
 import { legal, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -17,10 +18,20 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+/**
+ * Runs before hydration: with motion allowed, flags reveal targets as pending (hidden, see
+ * globals.css) so they do not flash, and clears the flag after 4 s whatever happens.
+ */
+const motionInit = `(function(){var d=document.documentElement;if(!window.matchMedia("(prefers-reduced-motion: no-preference)").matches)return;d.dataset.motion="pending";setTimeout(function(){delete d.dataset.motion},4000)})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
+    // suppressHydrationWarning: the motion-init script sets data-motion on <html> before hydration.
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
+        <Script id="motion-init" strategy="beforeInteractive">
+          {motionInit}
+        </Script>
         <a
           href="#main"
           className="fixed top-2 left-2 z-50 -translate-y-24 bg-accent px-4 py-3 type-ui-button text-on-accent focus:translate-y-0"

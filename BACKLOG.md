@@ -8,7 +8,7 @@
 
 ## ▶ Now
 - **Fase activa:** F6 — FRONTEND (F5 cerrado 2026-12-16)
-- **Siguiente paso exacto:** F6-05 capa de motion (GSAP + ScrollTrigger + Lenis, verificar versiones) → revisión externa #1 (F6-03..05)
+- **Siguiente paso exacto:** revisión externa #1 (F6-03..05) y corregir hallazgos → F6-06 Home
 - **Vercel:** proyecto conectado (Framework Preset = Next.js, puesto a mano porque se creó cuando `main` solo tenía docs). Producción = `main`; cada rama tiene preview protegido por login de Vercel (revisar desde el Chrome de Santiago)
 - **Herramientas:** `corepack enable` falla por permisos en Program Files; usar `corepack pnpm <cmd>` (pnpm 12.29.0 fijado en `packageManager`)
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
@@ -76,7 +76,7 @@
 - [x] **F6-02** `tokens.css` + `@theme`, idéntico a los tokens de Figma; fuentes con `next/font`.
 - [x] **F6-03** Layout global: nav, sticky CTA mobile, footer con disclaimer, `noindex`, metadata base.
 - [x] **F6-04** Componentes UI base (de F2-06), con estados y accesibilidad.
-- [ ] **F6-05** Capa de motion: provider de GSAP + ScrollTrigger + Lenis, hook de reduced-motion y limpieza al desmontar.
+- [x] **F6-05** Capa de motion: provider de GSAP + ScrollTrigger + Lenis, hook de reduced-motion y limpieza al desmontar.
 - [ ] **F6-06** Home.
 - [ ] **F6-07** Projects + Project detail. Los datos de proyectos se definen como contenido tipado en `src/content/` (sin CMS en el MVP).
 - [ ] **F6-08** Studio / About.
@@ -155,3 +155,4 @@
 - 2026-12-16 · F6-01 en main; F6-02: tokens.css (84 variables leídas de Figma, 1:1) con `@theme static` + `:root`, tipografía fluida con clamp calculado por script, utilidades `type-*` (una por text style), fuentes con next/font, foco brutalista; token nuevo `font/line-height/ui` (también en Figma); verificado a 390 y 1440 · Siguiente: F6-03
 - 2026-12-16 · Santiago: terminar todo F6 (OK permanente de push/merge por tarea en verde, fotos de OPUS optimizadas en el repo, tests unitarios de lógica, revisión externa cada 3 tareas). F6-03: grupo de rutas (site) con nav fija (Dark en Home, menú mobile con foco atrapado y Esc, CTA en la nav desde lg), sticky CTA que se oculta con el footer, footer 12 col, skip link, foco al h1 tras navegar, metadata base (title template, noindex), página /credits; logo como sprite SVG · Siguiente: F6-04
 - 2026-12-16 · F6-04: componentes UI (Input text/select/textarea con contador, Chip/Slot como radio groups nativos, FilterChip link, Spec list, Alert, Concept notice, Accordion abierto por defecto en desktop sin mismatch de hidratación, Featured card y Archive row), utilidades `type-small-strong` y `focus-ring`, pipeline de imágenes con sharp (tratamiento mono de Figma) → `src/assets/images`, página `/kit` solo en dev · Siguiente: F6-05
+- 2026-12-16 · F6-05: MotionProvider (Lenis + GSAP ticker, transición de ruta "descubrir"), tokens de motion leídos de CSS (CustomEase), primitivas LineReveal / RowsReveal / ImageReveal (P2) / ParallaxLayer (P1), animación de apertura del menú, flag data-motion previo a la hidratación con failsafe; verificado en 390/1440 (P1 0.3×/0.55× del scroll, reveals, foco del menú, foco al h1 tras la transición) · Siguiente: revisión externa #1

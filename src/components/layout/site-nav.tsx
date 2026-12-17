@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/cn";
+import { gsap, MOTION_OK, motionTokens, useGSAP } from "@/lib/motion";
 import { ctaLabel, navLinks, routes } from "@/lib/site";
 
 /**
@@ -28,6 +29,30 @@ export function SiteNav() {
     setLastPath(pathname);
     setOpen(false);
   }
+
+  // Open: ink sheet `translateY -100%→0` (`base` · `enter`), items fade in by `stagger-line`.
+  // Close is an instant hide (the sheet is gone in one frame; no motion on the way out).
+  useGSAP(
+    () => {
+      if (!open) return;
+      const media = gsap.matchMedia();
+      media.add(MOTION_OK, () => {
+        const { duration, ease, staggerLine } = motionTokens();
+        gsap.from(panelRef.current, {
+          yPercent: -100,
+          duration: duration.base,
+          ease: ease.enter,
+        });
+        gsap.from(panelRef.current?.querySelectorAll("li") ?? [], {
+          opacity: 0, // opacity only: the first link takes focus while it fades in
+          duration: duration.base,
+          ease: ease.enter,
+          stagger: staggerLine,
+        });
+      });
+    },
+    { dependencies: [open], revertOnUpdate: true },
+  );
 
   const close = useCallback((returnFocus: boolean) => {
     setOpen(false);
@@ -86,8 +111,8 @@ export function SiteNav() {
     >
       <div
         className={cn(
-          "border-b-hairline",
-          inkBar ? "border-muted" : "border-ink",
+          "relative z-10 border-b-hairline",
+          inkBar ? "border-muted bg-ink" : "border-ink bg-paper",
         )}
       >
         <nav
