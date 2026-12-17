@@ -16,7 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check"
+    "check": "eslint && next typegen && tsc --noEmit && prettier --check ."
   },
   "dependencies": {
     "next": "16.5.2",
