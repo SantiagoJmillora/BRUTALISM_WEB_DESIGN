@@ -1,0 +1,18 @@
+# generated
+.next/
+out/
+build/
+coverage/
+pnpm-lock.yaml
+next-env.d.ts
+
+# local-only folders
+Referencias/
+Software/
+assets-src/
+
+# docs are written by hand; keep their formatting
+*.md
+
+# never touched by tooling
+.claude/
