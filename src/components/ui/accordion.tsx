@@ -28,6 +28,9 @@ export function Accordion({
   const [choice, setChoice] = useState<boolean | null>(null);
   const open = choice ?? (openFrom === "lg" && isDesktop);
   const id = useId();
+  // Untouched + openFrom: CSS decides the visible state (closed below lg, open from lg), so the
+  // server HTML is already right on desktop and nothing shifts at hydration (CLS).
+  const cssDriven = choice === null && openFrom === "lg";
 
   return (
     <div className="border-t-default border-b-default border-ink">
@@ -41,16 +44,24 @@ export function Accordion({
           className="flex min-h-14 w-full items-center justify-between text-left type-heading-3 text-ink"
         >
           {title}
-          <span aria-hidden="true" className="type-heading-2">
-            {open ? "−" : "+"}
-          </span>
+          {cssDriven ? (
+            <span aria-hidden="true" className="type-heading-2">
+              <span className="lg:hidden">+</span>
+              <span className="hidden lg:inline">−</span>
+            </span>
+          ) : (
+            <span aria-hidden="true" className="type-heading-2">
+              {open ? "−" : "+"}
+            </span>
+          )}
         </button>
       </Heading>
       <div
         id={`${id}-panel`}
         role="region"
         aria-labelledby={`${id}-button`}
-        hidden={!open}
+        hidden={cssDriven ? undefined : !open}
+        className={cssDriven ? "hidden lg:block" : undefined}
       >
         {children}
       </div>

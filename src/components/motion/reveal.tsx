@@ -147,6 +147,8 @@ export function ImageReveal({
   parallax?: { range: number; scale: number };
 }) {
   const root = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const block = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
@@ -155,7 +157,7 @@ export function ImageReveal({
         const { duration, ease } = motionTokens();
         if (reveal) {
           gsap.fromTo(
-            "[data-motion-block]",
+            block.current,
             { scaleX: 1, autoAlpha: 1 },
             {
               scaleX: 0,
@@ -171,7 +173,7 @@ export function ImageReveal({
         }
         if (parallax) {
           gsap.fromTo(
-            "[data-motion-inner]",
+            inner.current,
             { yPercent: -parallax.range, scale: parallax.scale },
             {
               yPercent: parallax.range,
@@ -193,11 +195,12 @@ export function ImageReveal({
 
   return (
     <div ref={root} className={cn("relative overflow-hidden", className)}>
-      <div data-motion-inner="" className="absolute inset-0">
+      <div ref={inner} data-motion-inner="" className="absolute inset-0">
         {children}
       </div>
       {reveal ? (
         <span
+          ref={block}
           data-motion-block=""
           aria-hidden="true"
           className="pointer-events-none invisible absolute inset-0 bg-ink"

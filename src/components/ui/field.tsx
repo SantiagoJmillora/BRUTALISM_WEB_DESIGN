@@ -11,7 +11,7 @@ const control =
   "w-full border-hairline border-ink bg-paper px-4 type-body text-ink placeholder:text-muted " +
   "focus:shadow-[inset_0_0_0_var(--border-width-hairline)_var(--color-ink)] focus-visible:outline-none " +
   "disabled:cursor-not-allowed disabled:bg-concrete disabled:text-muted " +
-  "aria-invalid:border-error aria-invalid:shadow-[inset_0_0_0_var(--border-width-hairline)_var(--color-error)]";
+  "aria-invalid:border-error aria-invalid:shadow-[inset_0_0_0_var(--border-width-hairline)_var(--color-error)] aria-invalid:focus:field-invalid-focus";
 
 type FieldShellProps = {
   id: string;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 import { cn } from "@/lib/cn";
 
 /*
@@ -49,7 +49,9 @@ function RadioGroup({
   itemClass: string;
   renderLabel?: (option: Option, checked: boolean) => ReactNode;
 }) {
-  const errorId = `${name}-error`;
+  // ids are prefixed with useId so two groups (or a field) on one page can never collide.
+  const uid = useId();
+  const errorId = `${uid}-error`;
   return (
     <fieldset
       aria-describedby={error ? errorId : undefined}
@@ -62,7 +64,7 @@ function RadioGroup({
       </legend>
       <div className={cn("flex flex-wrap gap-2", className)}>
         {options.map((option) => {
-          const id = `${name}-${option.value}`;
+          const id = `${uid}-${option.value}`;
           const checked = value === option.value;
           return (
             <div key={option.value} className="relative">
@@ -124,8 +126,8 @@ export function DaySlots(
   return (
     <RadioGroup
       {...props}
-      className={cn("flex-nowrap overflow-x-auto pb-1", props.className)}
-      itemClass="min-h-16 w-14 flex-col justify-center gap-0"
+      className={cn("focus-room flex-nowrap overflow-x-auto", props.className)}
+      itemClass="group min-h-16 w-14 flex-col justify-center gap-0"
       renderLabel={(option, checked) => {
         const dayOption = option as Option & { weekday: string; day: string };
         return (
@@ -133,7 +135,7 @@ export function DaySlots(
             <span
               className={cn(
                 "type-caption uppercase",
-                checked ? "text-paper" : "text-muted",
+                checked ? "text-paper" : "text-muted group-hover:text-ink",
               )}
             >
               {dayOption.weekday}

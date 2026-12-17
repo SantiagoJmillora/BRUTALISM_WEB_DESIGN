@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { fontVariables } from "./fonts";
+import { MotionReady } from "@/components/motion/motion-ready";
 import { legal, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -34,11 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
         <a
           href="#main"
-          className="fixed top-2 left-2 z-50 -translate-y-24 bg-accent px-4 py-3 type-ui-button text-on-accent focus:translate-y-0"
+          className="fixed top-2 left-2 z-50 flex min-h-(--touch-min) -translate-y-24 items-center bg-accent px-4 type-ui-button text-on-accent focus:translate-y-0"
         >
           Skip to content
         </a>
         {children}
+        <MotionReady />
       </body>
     </html>
   );

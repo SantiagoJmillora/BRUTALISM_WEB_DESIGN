@@ -69,6 +69,8 @@
   /* Layout & grid (F2-03, F5-02) */
   --layout-max-width: 90rem; /* 1440 px */
   --layout-nav-height: 3.5rem; /* 56 px; 72 px from lg */
+  /* Mobile sticky CTA: button 52 px + space/4 above and below = 84 px. */
+  --layout-sticky-cta-height: 5.25rem;
   --grid-columns: 4;
   --grid-margin: clamp(1rem, 0.2571rem + 3.0476vw, 3rem); /* 16 → 48 */
   --grid-gutter: clamp(1rem, 0.8143rem + 0.7619vw, 1.5rem); /* 16 → 24 */

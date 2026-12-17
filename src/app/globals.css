@@ -133,6 +133,22 @@
       var(--color-focus);
 }
 
+/* Room for the focus ring inside a scrolling row (overflow clips box-shadows): padding the
+   size of the ring, cancelled by a negative margin so the layout does not move. */
+@utility focus-room {
+  padding: calc(var(--focus-offset) + var(--border-width-focus));
+  margin: calc(-1 * (var(--focus-offset) + var(--border-width-focus)));
+}
+
+/* Invalid field with focus: 2 px error border + an outer ink ring, so focus stays visible. */
+@utility field-invalid-focus {
+  box-shadow:
+    inset 0 0 0 var(--border-width-hairline) var(--color-error),
+    0 0 0 var(--focus-offset) var(--focus-gap-color),
+    0 0 0 calc(var(--focus-offset) + var(--border-width-hairline))
+      var(--color-ink);
+}
+
 /* Small in SemiBold: field labels, field errors, concept notice (F2-06). */
 @utility type-small-strong {
   font-family: var(--font-family-text);
@@ -201,6 +217,14 @@
     font-size: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* WCAG 2.4.11: focused elements, anchors and the skip-link target never land under the
+       fixed nav or the mobile sticky CTA (Lenis anchors read scroll-padding-top too). */
+    scroll-padding-top: var(--layout-nav-height);
+    scroll-padding-bottom: var(--layout-sticky-cta-height);
+
+    @variant lg {
+      scroll-padding-bottom: 0;
+    }
   }
 
   body {

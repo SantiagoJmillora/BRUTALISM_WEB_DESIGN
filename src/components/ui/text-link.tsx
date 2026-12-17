@@ -25,7 +25,7 @@ export function TextLink({
       className={cn(
         "relative -mx-1 inline-block px-1 underline decoration-from-font underline-offset-(--space-1)",
         size === "body" ? "type-link" : "type-small",
-        "after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']",
+        "after:absolute after:inset-x-0 after:top-1/2 after:h-full after:min-h-(--touch-min) after:-translate-y-1/2 after:content-['']",
         surface === "light"
           ? "text-ink hover:bg-ink hover:text-paper"
           : "text-paper hover:bg-paper hover:text-ink",

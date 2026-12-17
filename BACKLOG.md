@@ -8,7 +8,7 @@
 
 ## ▶ Now
 - **Fase activa:** F6 — FRONTEND (F5 cerrado 2026-12-16)
-- **Siguiente paso exacto:** revisión externa #1 (F6-03..05) y corregir hallazgos → F6-06 Home
+- **Siguiente paso exacto:** F6-06 Home (hero D2/A con P1, proof strip, selected work, disciplinas, cita, reconocimientos) — en desktop la tarjeta del mosaico necesita variante propia (heading-3, captions en ink, alturas 560/440/640)
 - **Vercel:** proyecto conectado (Framework Preset = Next.js, puesto a mano porque se creó cuando `main` solo tenía docs). Producción = `main`; cada rama tiene preview protegido por login de Vercel (revisar desde el Chrome de Santiago)
 - **Herramientas:** `corepack enable` falla por permisos en Program Files; usar `corepack pnpm <cmd>` (pnpm 12.29.0 fijado en `packageManager`)
 - **Figma:** archivo "Campo de prueba" con páginas `01 Foundations` · `02 Mobile` · `03 Desktop` (Chrome conectado y funcionando). Las secciones se crean al empezar cada fase.
@@ -156,3 +156,4 @@
 - 2026-12-16 · Santiago: terminar todo F6 (OK permanente de push/merge por tarea en verde, fotos de OPUS optimizadas en el repo, tests unitarios de lógica, revisión externa cada 3 tareas). F6-03: grupo de rutas (site) con nav fija (Dark en Home, menú mobile con foco atrapado y Esc, CTA en la nav desde lg), sticky CTA que se oculta con el footer, footer 12 col, skip link, foco al h1 tras navegar, metadata base (title template, noindex), página /credits; logo como sprite SVG · Siguiente: F6-04
 - 2026-12-16 · F6-04: componentes UI (Input text/select/textarea con contador, Chip/Slot como radio groups nativos, FilterChip link, Spec list, Alert, Concept notice, Accordion abierto por defecto en desktop sin mismatch de hidratación, Featured card y Archive row), utilidades `type-small-strong` y `focus-ring`, pipeline de imágenes con sharp (tratamiento mono de Figma) → `src/assets/images`, página `/kit` solo en dev · Siguiente: F6-05
 - 2026-12-16 · F6-05: MotionProvider (Lenis + GSAP ticker, transición de ruta "descubrir"), tokens de motion leídos de CSS (CustomEase), primitivas LineReveal / RowsReveal / ImageReveal (P2) / ParallaxLayer (P1), animación de apertura del menú, flag data-motion previo a la hidratación con failsafe; verificado en 390/1440 (P1 0.3×/0.55× del scroll, reveals, foco del menú, foco al h1 tras la transición) · Siguiente: revisión externa #1
+- 2026-12-16 · Revisión externa #1 (F6-03..05): sin bloqueantes; 2 mayores + 7 menores + nits corregidos (ver DECISIONS) · Siguiente: F6-06

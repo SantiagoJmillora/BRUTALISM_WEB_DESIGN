@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import {
   gsap,
   MOTION_OK,
@@ -20,8 +20,7 @@ import {
  *   The "cover" half needs a delayed navigation; App Router has no stable hook for it yet, so only
  *   the uncover half runs (decision logged in DECISIONS.md).
  * - Reduced motion: none of the above (gsap.matchMedia reverts everything if the setting changes).
- * Children set their initial states in layout effects (before this one), then the
- * `data-motion="pending"` flag set by the inline script in the root layout is cleared.
+ * The pre-hydration `data-motion="pending"` flag is cleared by <MotionReady /> in the root layout.
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -49,10 +48,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     return () => media.revert();
   });
 
-  useEffect(() => {
-    delete document.documentElement.dataset.motion;
-  }, []);
-
   useGSAP(
     () => {
       if (pathname === firstPath.current) return;
@@ -74,7 +69,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         );
       });
     },
-    { dependencies: [pathname] },
+    { dependencies: [pathname], revertOnUpdate: true },
   );
 
   return (
